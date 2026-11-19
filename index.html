@@ -1,747 +1,930 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fikry Efendi - Portfolio</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.12.0/cdn.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fikry Efendi | Portfolio</title>
+  <meta name="description" content="Muhammad Fikry Efendi — Teknik Informatika, Universitas Riau.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-    
-    html {
-      scroll-behavior: smooth;
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0c0c0c; --bg2:#111; --bg3:#171717; --bg4:#1c1c1c;
+      --border:#222; --border-hover:#333;
+      --text:#999; --text2:#ccc; --text3:#e5e5e5; --white:#f5f5f5;
+      --accent:#34d399; --accent2:#059669; --accent-glow:rgba(52,211,153,0.08);
+      --sans:'Space Grotesk',system-ui,sans-serif;
+      --mono:'JetBrains Mono',monospace;
+      --r:12px; --r2:16px;
     }
-    
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/api/placeholder/1920/1080');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+    ::selection{background:var(--accent);color:#000}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+    body.nav-locked{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button{cursor:pointer;font-family:inherit}
+
+    /* ══ GRAIN ══ */
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.025;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:100px 100px;
     }
-    
-    .text-gradient {
-      background: linear-gradient(to right, #f97316, #eab308);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    /* ══ PARTICLES ══ */
+    #particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .particle{position:absolute;width:2px;height:2px;background:var(--accent);border-radius:50%;opacity:0;animation:floatUp linear infinite}
+    @keyframes floatUp{
+      0%{opacity:0;transform:translateY(100vh) scale(0)}
+      10%{opacity:.5}
+      50%{opacity:.35}
+      90%{opacity:.2}
+      100%{opacity:0;transform:translateY(-20vh) scale(1)}
     }
-    
-    .nav-link {
-      position: relative;
+
+    /* ══ NAV ══ */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:all .4s}
+    nav.scrolled{background:rgba(12,12,12,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    nav .wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+    .n-brand{font-weight:700;font-size:.95rem;color:var(--white);letter-spacing:-.02em;position:relative;z-index:210}
+    .n-brand span{color:var(--accent)}
+    .n-links{display:flex;gap:32px;list-style:none}
+    .n-links a{font-size:.8rem;color:var(--text);transition:color .2s;font-weight:500;position:relative}
+    .n-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s}
+    .n-links a:hover{color:var(--white)}
+    .n-links a:hover::after{width:100%}
+
+    /* Hamburger Toggle Button */
+    .n-toggle{
+      display:none;
+      background:transparent;
+      border:0;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:5px;
+      width:44px;
+      height:44px;
+      padding:10px;
+      position:relative;
+      z-index:210;
+      border-radius:8px;
+      transition:background-color .2s;
     }
-    
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: -4px;
-      left: 0;
-      background: linear-gradient(to right, #f97316, #eab308);
-      transition: width 0.3s ease;
+    .n-toggle:active{background:rgba(255,255,255,0.05)}
+    .n-toggle span{
+      width:20px;
+      height:2px;
+      background:var(--white);
+      border-radius:2px;
+      transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;
+      transform-origin:center;
     }
-    
-    .nav-link:hover::after {
-      width: 100%;
+    .n-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .n-toggle.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .n-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    @media(max-width:640px){
+      nav{padding:14px 0}
+      nav .wrap{padding:0 16px}
+      .n-toggle{display:flex}
+      .n-links{
+        position:fixed;
+        inset:0;
+        background:rgba(12,12,12,.97);
+        backdrop-filter:blur(24px);
+        -webkit-backdrop-filter:blur(24px);
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:28px;
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+        transition:opacity .3s,visibility .3s;
+        z-index:200;
+        padding:20px;
+      }
+      .n-links.open{opacity:1;visibility:visible;pointer-events:all}
+      .n-links a{
+        font-size:1.35rem;
+        font-weight:600;
+        color:var(--text2);
+        padding:8px 16px;
+        display:inline-block;
+      }
+      .n-links a:hover{color:var(--accent)}
+      .n-links a::after{display:none}
     }
+
+    /* ══ HERO BENTO ══ */
+    .hero{padding:100px 24px 0;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .bento{display:grid;grid-template-columns:repeat(3, 1fr);grid-template-rows:auto;gap:16px;margin-top:16px}
+    .bento-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .4s,box-shadow .4s}
     
-    .card-hover {
-      transition: all 0.3s ease;
+    @media(hover:hover){
+      .bento-card:hover{border-color:var(--border-hover);transform:translateY(-3px);box-shadow:0 8px 30px rgba(52,211,153,0.04)}
+      .bento-card::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(600px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(52,211,153,0.04),transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
+      .bento-card:hover::before{opacity:1}
     }
-    
-    .card-hover:hover {
-      transform: translateY(-10px);
+
+    /* Card spans */
+    .bc-main{grid-column:1/3;grid-row:1/3}
+    .bc-photo{grid-column:3/4;grid-row:1/2}
+    .bc-status{grid-column:3/4;grid-row:2/3}
+    .bc-stat1{grid-column:1/2;grid-row:3/4}
+    .bc-stat2{grid-column:2/3;grid-row:3/4}
+    .bc-stat3{grid-column:3/4;grid-row:3/4}
+
+    /* Main card */
+    .bc-main{display:flex;flex-direction:column;justify-content:center;gap:16px}
+    .bc-main .tag{font-family:var(--mono);font-size:.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;display:inline-flex;align-items:center;gap:6px}
+    .bc-main .tag::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    .bc-main h1{font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;color:var(--white);line-height:1.15;letter-spacing:-.03em}
+    .bc-main h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),#a7f3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .bc-main p{font-size:.95rem;color:var(--text);line-height:1.6;max-width:500px}
+    .bc-main .hero-btns{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+    .btn-p{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;background:var(--accent);color:#000;font-weight:600;font-size:.8rem;border:0;border-radius:var(--r);transition:all .25s;min-height:42px}
+    .btn-p:hover{background:#5ee9b5;transform:translateY(-1px);box-shadow:0 4px 20px rgba(52,211,153,0.3)}
+    .btn-p:active{transform:scale(0.98)}
+    .btn-o{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;background:transparent;color:var(--text2);font-weight:500;font-size:.8rem;border:1px solid var(--border);border-radius:var(--r);transition:all .25s;min-height:42px}
+    .btn-o:hover{border-color:var(--accent);color:var(--white);transform:translateY(-1px)}
+    .btn-o:active{transform:scale(0.98)}
+
+    /* Photo card */
+    .bc-photo{padding:0;min-height:220px}
+    .bc-photo img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--r2) - 1px);transition:transform .6s}
+    @media(hover:hover){.bc-photo:hover img{transform:scale(1.05)}}
+
+    /* Status card */
+    .bc-status{display:flex;flex-direction:column;justify-content:center;gap:12px}
+    .bc-status .loc{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--text2)}
+    .bc-status .loc svg{width:14px;height:14px;color:var(--accent);flex-shrink:0}
+    .bc-status .avail{font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);display:flex;align-items:center;gap:6px}
+    .bc-status .avail::before{content:'';width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0}
+    .bc-status .campus{font-size:.75rem;color:var(--text)}
+
+    /* Stat cards */
+    .bc-stat{display:flex;flex-direction:column;justify-content:center;gap:4px}
+    .bc-stat .stat-num{font-size:1.6rem;font-weight:700;color:var(--white);letter-spacing:-.02em}
+    .bc-stat .stat-label{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text)}
+
+    /* Bento Responsive */
+    @media(max-width:768px){
+      .hero{padding:80px 16px 0}
+      .bento{grid-template-columns:repeat(3, 1fr);gap:12px}
+      .bc-main{grid-column:1/-1;grid-row:auto;padding:22px 18px}
+      .bc-photo{grid-column:1/2;grid-row:auto;min-height:200px}
+      .bc-status{grid-column:2/4;grid-row:auto;padding:20px}
+      .bc-stat1{grid-column:1/2;grid-row:auto}
+      .bc-stat2{grid-column:2/3;grid-row:auto}
+      .bc-stat3{grid-column:3/4;grid-row:auto}
+      .bc-stat{padding:18px 12px;text-align:center;align-items:center}
+      .bc-stat .stat-num{font-size:1.4rem}
+      .bc-stat .stat-label{font-size:.55rem}
     }
-    
-    .btn-gradient {
-      background: linear-gradient(to right, #f97316, #eab308);
-      transition: all 0.3s ease;
+    @media(max-width:540px){
+      .bc-photo{grid-column:1/-1;height:240px;min-height:unset}
+      .bc-status{grid-column:1/-1}
+      .bc-main .hero-btns a{flex:1 1 calc(50% - 6px);text-align:center}
     }
-    
-    .btn-gradient:hover {
-      background: linear-gradient(to right, #ea580c, #ca8a04);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+    /* ══ SECTION ══ */
+    section{padding:90px 24px;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .s-label{font-family:var(--mono);font-size:.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+    .s-title{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:40px;line-height:1.25}
+    @media(max-width:768px){
+      section{padding:54px 16px}
+      .s-title{margin-bottom:28px}
     }
-    
-    .blur-load {
-      background-size: cover;
-      background-position: center;
+
+    /* ══ ABOUT ══ */
+    .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+    .about-text p{font-size:.95rem;line-height:1.75;color:var(--text);margin-bottom:16px}
+    .about-text strong{color:var(--text3);font-weight:600}
+    .about-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .a-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:all .35s;position:relative;overflow:hidden}
+    @media(hover:hover){
+      .a-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 6px 24px rgba(52,211,153,0.06)}
+      .a-card:hover .a-icon{background:rgba(52,211,153,0.15)}
     }
-    
-    .skill-bar {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 4px;
-      overflow: hidden;
+    .a-card .a-icon{width:32px;height:32px;border-radius:8px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;margin-bottom:12px;transition:background .3s;flex-shrink:0}
+    .a-card .a-icon svg{width:16px;height:16px;color:var(--accent)}
+    .a-card h4{font-size:.85rem;color:var(--white);font-weight:600;margin-bottom:4px}
+    .a-card p{font-size:.75rem;color:var(--text);line-height:1.5}
+
+    @media(max-width:768px){
+      .about-grid{grid-template-columns:1fr;gap:28px}
+      .about-cards{grid-template-columns:1fr 1fr}
+      .about-cards .a-card:last-child{grid-column:1/-1}
     }
-    
-    .skill-progress {
-      height: 100%;
-      background: linear-gradient(to right, #f97316, #eab308);
-      border-radius: 4px;
-      transform-origin: left;
-      transform: scaleX(0);
+    @media(max-width:480px){
+      .about-cards{grid-template-columns:1fr;gap:10px}
+      .about-cards .a-card:last-child{grid-column:auto}
+      .a-card{padding:16px}
     }
-    
-    .social-icon {
-      transition: all 0.3s ease;
+
+    /* ══ TOOLKIT ══ */
+    .toolkit{position:relative;z-index:1;padding:70px 24px;max-width:1200px;margin:0 auto}
+    .tk-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+    .tk-header .s-label{margin-bottom:4px}
+    .tk-header .s-title{margin-bottom:0}
+    .tk-filter{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
     }
-    
-    .social-icon:hover {
-      transform: translateY(-5px);
+    .tk-filter-btn{
+      padding:7px 15px;
+      background:transparent;
+      border:1px solid var(--border);
+      border-radius:20px;
+      font-family:var(--mono);
+      font-size:.65rem;
+      color:var(--text);
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      transition:all .25s;
+      cursor:pointer;
+      min-height:36px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      white-space:nowrap;
     }
-    
-    .animate-float {
-      animation: float 3s ease-in-out infinite;
+    .tk-filter-btn:hover,.tk-filter-btn.active{background:var(--accent-glow);border-color:var(--accent);color:var(--accent)}
+    .tk-filter-btn:active{transform:scale(0.96)}
+    .tk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+    .tk-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px 14px;text-align:center;transition:all .35s;cursor:default;position:relative;overflow:hidden}
+    @media(hover:hover){
+      .tk-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 30px rgba(52,211,153,0.06)}
+      .tk-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .35s;transform-origin:left}
+      .tk-card:hover::after{transform:scaleX(1)}
+      .tk-card:hover .tk-emoji{transform:scale(1.15) rotate(-5deg)}
     }
-    
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0px); }
+    .tk-emoji{font-size:1.5rem;margin-bottom:8px;display:block;transition:transform .4s}
+    .tk-name{font-size:.8rem;font-weight:600;color:var(--white);margin-bottom:3px}
+    .tk-cat{font-family:var(--mono);font-size:.55rem;color:var(--text);text-transform:uppercase;letter-spacing:.08em}
+
+    @media(max-width:768px){
+      .toolkit{padding:54px 16px}
+      .tk-header{flex-direction:column;align-items:flex-start}
+      .tk-filter{
+        overflow-x:auto;
+        width:100%;
+        flex-wrap:nowrap;
+        padding-bottom:6px;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+      }
+      .tk-filter::-webkit-scrollbar{display:none}
+      .tk-grid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}
+      .tk-card{padding:14px 10px}
     }
-    
-    /* Custom cursor */
-    .custom-cursor {
-      width: 20px;
-      height: 20px;
-      border: 2px solid #f97316;
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
-      mix-blend-mode: difference;
-      transition: width 0.3s, height 0.3s, background-color 0.3s;
+    @media(max-width:440px){
+      .tk-grid{grid-template-columns:repeat(2, 1fr)}
     }
-    
-    .cursor-dot {
-      width: 4px;
-      height: 4px;
-      background-color: #f97316;
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
-      transition: opacity 0.3s;
+
+    /* ══ EXPERIENCE ══ */
+    .exp-timeline{position:relative;padding-left:32px}
+    .exp-timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--border)}
+    .exp-item{position:relative;margin-bottom:36px;transition:transform .3s}
+    .exp-item:last-child{margin-bottom:0}
+    .exp-item::before{content:'';position:absolute;left:-25px;top:8px;width:9px;height:9px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);z-index:1;transition:all .3s}
+    @media(hover:hover){
+      .exp-item:hover::before{background:var(--accent);box-shadow:0 0 12px rgba(52,211,153,0.4)}
+      .exp-item:hover{transform:translateX(4px)}
+      .exp-item:hover .exp-card{border-color:var(--border-hover)}
     }
-    
-    .hover-target:hover ~ .custom-cursor {
-      width: 50px;
-      height: 50px;
-      background-color: rgba(249, 115, 22, 0.1);
+    .exp-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:border-color .3s}
+    .exp-date{font-family:var(--mono);font-size:.6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+    .exp-role{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:4px}
+    .exp-org{font-size:.8rem;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+    .exp-org svg{width:12px;height:12px;color:var(--accent);flex-shrink:0}
+    .exp-desc{font-size:.82rem;color:var(--text);line-height:1.6}
+    .exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .exp-tags span{padding:3px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:.55rem;color:var(--text2);letter-spacing:.04em}
+
+    @media(max-width:600px){
+      .exp-timeline{padding-left:22px}
+      .exp-timeline::before{left:4px}
+      .exp-item{margin-bottom:24px}
+      .exp-item::before{left:-22px;top:7px;width:8px;height:8px}
+      .exp-card{padding:16px 14px}
+      .exp-role{font-size:.92rem}
+      .exp-desc{font-size:.78rem}
     }
+
+    /* ══ PROJECTS ══ */
+    .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all .4s;position:relative}
+    @media(hover:hover){
+      .proj-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+      .proj-card:hover .proj-thumb img{transform:scale(1.04)}
+    }
+    .proj-thumb{width:100%;height:220px;overflow:hidden;position:relative}
+    .proj-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+    .proj-thumb .p-overlay{position:absolute;inset:0;background:linear-gradient(to top,var(--bg2) 0%,transparent 50%);pointer-events:none}
+    .proj-body{padding:24px}
+    .proj-tag{font-family:var(--mono);font-size:.6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+    .proj-name{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:6px;letter-spacing:-.01em}
+    .proj-desc{font-size:.8rem;color:var(--text);line-height:1.6;margin-bottom:16px}
+    .proj-techs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+    .proj-techs span{padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:.6rem;color:var(--text2);letter-spacing:.04em}
+    .proj-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--accent);transition:gap .2s;min-height:36px}
+    @media(hover:hover){.proj-link:hover{gap:10px}}
+    .proj-link svg{width:14px;height:14px;flex-shrink:0}
+
+    .proj-placeholder{background:var(--bg2);border:2px dashed var(--border);border-radius:var(--r2);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;gap:8px;color:var(--text);transition:border-color .3s;padding:24px;text-align:center}
+    @media(hover:hover){.proj-placeholder:hover{border-color:var(--border-hover)}}
+    .proj-placeholder svg{width:24px;height:24px;opacity:.3}
+    .proj-placeholder span{font-size:.8rem;color:var(--text)}
+
+    @media(max-width:640px){
+      .proj-grid{grid-template-columns:1fr;gap:14px}
+      .proj-thumb{height:190px}
+      .proj-body{padding:18px 16px}
+      .proj-name{font-size:1.02rem}
+      .proj-desc{font-size:.78rem}
+      .proj-placeholder{min-height:160px;padding:20px}
+    }
+
+    /* ══ CONTACT ══ */
+    .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+    .c-heading{font-size:clamp(1.7rem,4vw,3rem);font-weight:700;color:var(--white);line-height:1.15;letter-spacing:-.03em;margin-bottom:14px}
+    .c-sub{font-size:.9rem;color:var(--text);line-height:1.6;margin-bottom:32px;max-width:400px}
+    .c-links{display:flex;flex-direction:column;gap:0}
+    .c-link{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border);transition:all .3s;gap:12px;min-height:48px}
+    .c-link:first-child{border-top:1px solid var(--border)}
+    @media(hover:hover){
+      .c-link:hover{border-color:var(--border-hover);padding-left:8px}
+      .c-link:hover .c-val{color:var(--white)}
+      .c-link:hover .c-arrow{color:var(--accent);transform:translate(2px,-2px)}
+    }
+    .c-link .c-platform{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text);width:65px;flex-shrink:0}
+    .c-link .c-val{font-size:.85rem;color:var(--text2);transition:color .2s;flex:1;word-break:break-all}
+    .c-link .c-arrow{color:var(--text);transition:all .2s;flex-shrink:0}
+    .c-link .c-arrow svg{width:12px;height:12px}
+
+    .c-form{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:28px}
+    .c-form h3{font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text);margin-bottom:20px}
+    .fg{margin-bottom:14px}
+    .fg label{display:block;font-family:var(--mono);font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text);margin-bottom:6px}
+    .fg input,.fg textarea{
+      width:100%;
+      padding:12px 14px;
+      background:var(--bg3);
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      color:var(--white);
+      font-family:var(--sans);
+      font-size:16px; /* 16px prevents iOS Safari auto-zoom bug on focus */
+      outline:0;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .fg input:focus,.fg textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(52,211,153,0.08)}
+    .fg textarea{resize:vertical;min-height:90px}
+    .c-submit{width:100%;padding:13px;background:var(--accent);color:#000;font-weight:600;font-size:.85rem;border:0;border-radius:var(--r);transition:all .25s;margin-top:6px;min-height:46px}
+    .c-submit:hover{background:#5ee9b5;box-shadow:0 4px 20px rgba(52,211,153,0.3)}
+    .c-submit:active{transform:scale(0.98)}
+
+    @media(max-width:768px){
+      .contact-layout{grid-template-columns:1fr;gap:36px}
+      .c-form{padding:20px 16px}
+    }
+
+    /* ══ FOOTER ══ */
+    footer{border-top:1px solid var(--border);padding:28px 24px;margin-top:30px;position:relative;z-index:1}
+    footer .f-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    footer p{font-size:.7rem;color:var(--text);font-family:var(--mono)}
+    .f-links{display:flex;gap:20px}
+    .f-links a{font-size:.7rem;color:var(--text);transition:color .2s;font-family:var(--mono);padding:4px 0}
+    .f-links a:hover{color:var(--white)}
+
+    @media(max-width:540px){
+      footer{padding:24px 16px}
+      footer .f-inner{flex-direction:column;text-align:center;gap:14px;justify-content:center}
+      .f-links{justify-content:center;gap:18px}
+    }
+
+    /* ══ REVEAL ══ */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+    .reveal.vis{opacity:1;transform:translateY(0)}
+    .stg>.reveal:nth-child(2){transition-delay:.06s}
+    .stg>.reveal:nth-child(3){transition-delay:.12s}
+    .stg>.reveal:nth-child(4){transition-delay:.18s}
+    .stg>.reveal:nth-child(5){transition-delay:.24s}
+    .stg>.reveal:nth-child(6){transition-delay:.30s}
+
+    /* ══ SCROLL PROGRESS ══ */
+    .scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),#a7f3d0);z-index:105;width:0;transition:width .15s}
+
+    /* ══ LOAD ══ */
+    main{opacity:0;animation:fadeIn .8s .2s forwards}
+    @keyframes fadeIn{to{opacity:1}}
+
+    /* ══ SCROLL BAR ══ */
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#444}
   </style>
 </head>
-<body class="text-white" x-data="{ menuOpen: false, section: 'home' }">
-  <!-- Custom cursor -->
-  <div class="custom-cursor hidden md:block"></div>
-  <div class="cursor-dot hidden md:block"></div>
-  
-  <!-- Navigation -->
-  <nav class="fixed top-0 w-full z-50 transition-all duration-300" 
-       :class="{ 'bg-transparent': !menuOpen && window.pageYOffset < 100, 'bg-black bg-opacity-90 shadow-lg': menuOpen || window.pageYOffset >= 100 }"
-       @scroll.window="window.pageYOffset >= 100 ? $el.classList.add('py-2') : $el.classList.add('py-4')">
-    <div class="container mx-auto px-6">
-      <div class="flex items-center justify-between py-4">
-        <a href="#home" class="flex items-center space-x-2">
-          <span class="text-3xl font-bold text-gradient">Fikry</span>
+<body>
+<div class="grain"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══ PARTICLES ═══ -->
+<div id="particles"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="n-brand">fikry<span>.</span>ef</a>
+    <ul class="n-links" id="navLinks">
+      <li><a href="#about" onclick="closeNav()">About</a></li>
+      <li><a href="#experience" onclick="closeNav()">Experience</a></li>
+      <li><a href="#projects" onclick="closeNav()">Projects</a></li>
+      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+    <button class="n-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ HERO BENTO ═══ -->
+<div class="hero">
+  <div class="bento stg">
+
+    <div class="bento-card bc-main reveal">
+      <div class="tag">Available for projects</div>
+      <h1>Halo, saya <em>Fikry</em>.<br>Mahasiswa Teknik Informatika.</h1>
+      <p>Membangun pengalaman digital yang fungsional dan bermakna — dari desain antarmuka hingga baris kode.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-p magnetic">Lihat Projek</a>
+        <a href="#contact" class="btn-o magnetic">Kontak</a>
+      </div>
+    </div>
+
+    <div class="bento-card bc-photo reveal">
+      <img src="profile.jpg" alt="Fikry Efendi" loading="eager">
+    </div>
+
+    <div class="bento-card bc-status reveal">
+      <div class="loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Pekanbaru, Riau
+      </div>
+      <div class="campus">Universitas Riau · Angkatan 2024</div>
+      <div class="avail">Open to collaborate</div>
+    </div>
+
+    <div class="bento-card bc-stat bc-stat1 reveal">
+      <div class="stat-num" data-count="2" data-suffix="+">0</div>
+      <div class="stat-label">Projects Done</div>
+    </div>
+
+    <div class="bento-card bc-stat bc-stat2 reveal">
+      <div class="stat-num" data-count="3" data-suffix="rd">0</div>
+      <div class="stat-label">Semester</div>
+    </div>
+
+    <div class="bento-card bc-stat bc-stat3 reveal">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Curiosity</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="s-label reveal">About</div>
+  <h2 class="s-title reveal">Siapa saya & apa yang saya lakukan</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Saya <strong>Muhammad Fikry Efendi</strong>, mahasiswa Teknik Informatika di Universitas Riau. Saya punya ketertarikan besar dalam membangun website dan mendesain antarmuka yang bersih, intuitif, dan bermakna.</p>
+      <p>Selain web development, saya juga memiliki pengalaman dalam penggunaan <strong>Java</strong> dan <strong>Python</strong> untuk membangun model — mulai dari pemrosesan data hingga implementasi algoritma. Saya percaya kombinasi kemampuan frontend dan analytical ini memberi perspektif unik dalam memecahkan masalah.</p>
+      <p>Setiap projek yang saya kerjakan dimulai dari empati terhadap pengguna. Di luar coding, saya suka mengeksplorasi desain di Figma, belajar framework baru, dan menulis tentang hal-hal yang menarik bagi saya.</p>
+    </div>
+    <div class="about-cards stg">
+      <div class="a-card reveal">
+        <div class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h4>Web Dev</h4>
+        <p>HTML, CSS, JavaScript — membangun interface dari nol.</p>
+      </div>
+      <div class="a-card reveal">
+        <div class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+        <h4>UI/UX Design</h4>
+        <p>Figma-first approach, desain yang user-friendly.</p>
+      </div>
+      <div class="a-card reveal">
+        <div class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg></div>
+        <h4>Java & Python</h4>
+        <p>Membangun model, pemrosesan data & algoritma.</p>
+      </div>
+      <div class="a-card reveal">
+        <div class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77"/></svg></div>
+        <h4>Version Control</h4>
+        <p>Git & GitHub untuk kolaborasi dan versioning.</p>
+      </div>
+      <div class="a-card reveal">
+        <div class="a-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4>Problem Solving</h4>
+        <p>Belajar berpikir kritis melalui kode & logika.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TOOLKIT ═══ -->
+<div class="toolkit" id="toolkit">
+  <div class="tk-header">
+    <div>
+      <div class="s-label reveal">Toolkit</div>
+      <h2 class="s-title reveal">Teknologi yang saya gunakan</h2>
+    </div>
+    <div class="tk-filter reveal" id="tkFilter">
+      <button class="tk-filter-btn active" data-filter="all">All</button>
+      <button class="tk-filter-btn" data-filter="frontend">Frontend</button>
+      <button class="tk-filter-btn" data-filter="language">Language</button>
+      <button class="tk-filter-btn" data-filter="tools">Tools</button>
+      <button class="tk-filter-btn" data-filter="design">Design</button>
+    </div>
+  </div>
+  <div class="tk-grid stg" id="tkGrid">
+    <div class="tk-card reveal" data-cat="frontend">
+      <span class="tk-emoji">🌐</span>
+      <div class="tk-name">HTML5</div>
+      <div class="tk-cat">Frontend</div>
+    </div>
+    <div class="tk-card reveal" data-cat="frontend">
+      <span class="tk-emoji">🎨</span>
+      <div class="tk-name">CSS3</div>
+      <div class="tk-cat">Frontend</div>
+    </div>
+    <div class="tk-card reveal" data-cat="frontend">
+      <span class="tk-emoji">⚡</span>
+      <div class="tk-name">JavaScript</div>
+      <div class="tk-cat">Frontend</div>
+    </div>
+    <div class="tk-card reveal" data-cat="frontend">
+      <span class="tk-emoji">📱</span>
+      <div class="tk-name">Responsive</div>
+      <div class="tk-cat">Frontend</div>
+    </div>
+    <div class="tk-card reveal" data-cat="language">
+      <span class="tk-emoji">☕</span>
+      <div class="tk-name">Java</div>
+      <div class="tk-cat">Language</div>
+    </div>
+    <div class="tk-card reveal" data-cat="language">
+      <span class="tk-emoji">🐍</span>
+      <div class="tk-name">Python</div>
+      <div class="tk-cat">Language</div>
+    </div>
+    <div class="tk-card reveal" data-cat="tools">
+      <span class="tk-emoji">🔧</span>
+      <div class="tk-name">VS Code</div>
+      <div class="tk-cat">Tools</div>
+    </div>
+    <div class="tk-card reveal" data-cat="tools">
+      <span class="tk-emoji">🐙</span>
+      <div class="tk-name">GitHub</div>
+      <div class="tk-cat">Tools</div>
+    </div>
+    <div class="tk-card reveal" data-cat="tools">
+      <span class="tk-emoji">🔀</span>
+      <div class="tk-name">Git</div>
+      <div class="tk-cat">Tools</div>
+    </div>
+    <div class="tk-card reveal" data-cat="design">
+      <span class="tk-emoji">🖌️</span>
+      <div class="tk-name">Figma</div>
+      <div class="tk-cat">Design</div>
+    </div>
+    <div class="tk-card reveal" data-cat="design">
+      <span class="tk-emoji">✨</span>
+      <div class="tk-name">UI/UX</div>
+      <div class="tk-cat">Design</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="s-label reveal">Experience</div>
+  <h2 class="s-title reveal">Perjalanan saya sejauh ini</h2>
+  <div class="exp-timeline stg">
+
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-date">2024 — Sekarang</div>
+        <div class="exp-role">Mahasiswa Teknik Informatika</div>
+        <div class="exp-org">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Universitas Riau
+        </div>
+        <div class="exp-desc">Mempelajari dasar-dasar ilmu komputer, struktur data, algoritma, dan pengembangan perangkat lunak. Aktif mengerjakan projek-projek yang berfokus pada web development dan desain antarmuka.</div>
+        <div class="exp-tags"><span>Informatika</span><span>Web Dev</span><span>Algoritma</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-date">2026</div>
+        <div class="exp-role">Content Writer</div>
+        <div class="exp-org">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          NobleSCENT
+        </div>
+        <div class="exp-desc">Menulis artikel review mendalam tentang produk parfum. Mengasah kemampuan penulisan, riset produk, dan storytelling yang engaging untuk audiens online.</div>
+        <div class="exp-tags"><span>Writing</span><span>Review</span><span>Content</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-date">2024 — 2026</div>
+        <div class="exp-role">Freelance UI/UX & Web Developer</div>
+        <div class="exp-org">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Self-employed
+        </div>
+        <div class="exp-desc">Mengerjakan projek-projek desain UI/UX dan pengembangan website secara mandiri. Membangun prototype aplikasi dan membantu teman-teman dalam projek digital mereka.</div>
+        <div class="exp-tags"><span>Figma</span><span>HTML/CSS/JS</span><span>Prototype</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="s-label reveal">Projects</div>
+  <h2 class="s-title reveal">Yang sudah saya kerjakan</h2>
+  <div class="proj-grid stg">
+
+    <div class="proj-card reveal">
+      <div class="proj-thumb">
+        <img src="project2.jpg" alt="Prototype Streaming App" loading="lazy">
+        <div class="p-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">UI/UX Design</div>
+        <h3 class="proj-name">Prototype Aplikasi Streaming Film</h3>
+        <p class="proj-desc">Desain prototype lengkap untuk aplikasi mobile streaming film menggunakan Figma — termasuk flow navigasi, halaman utama, dan sistem rekomendasi konten.</p>
+        <div class="proj-techs"><span>Figma</span><span>Prototype</span><span>Mobile</span><span>UI/UX</span></div>
+        <a href="https://www.figma.com/proto/eT5I6PVOC0PD2cj9UPNGI0/Projek-PT?node-id=2-3&t=8cQa6UDh73rXgyc4-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A3&show-proto-sidebar=1" target="_blank" rel="noopener" class="proj-link">
+          Lihat Prototype
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
-        
-        <!-- Mobile menu button -->
-        <div class="md:hidden">
-          <button @click="menuOpen = !menuOpen" type="button" class="text-white focus:outline-none">
-            <svg x-show="!menuOpen" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-            <svg x-show="menuOpen" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
-        </div>
-        
-        <!-- Desktop menu -->
-        <div class="hidden md:flex md:items-center md:space-x-8">
-          <a href="#home" class="nav-link text-white hover:text-orange-400 transition-all duration-300" 
-             :class="{'text-orange-400': section === 'home'}">Home</a>
-          <a href="#about" class="nav-link text-white hover:text-orange-400 transition-all duration-300" 
-             :class="{'text-orange-400': section === 'about'}">About</a>
-          <a href="#skills" class="nav-link text-white hover:text-orange-400 transition-all duration-300" 
-             :class="{'text-orange-400': section === 'skills'}">Skills</a>
-          <a href="#projects" class="nav-link text-white hover:text-orange-400 transition-all duration-300" 
-             :class="{'text-orange-400': section === 'projects'}">Projects</a>
-          <a href="#contact" class="nav-link text-white hover:text-orange-400 transition-all duration-300" 
-             :class="{'text-orange-400': section === 'contact'}">Contact</a>
-        </div>
-      </div>
-      
-      <!-- Mobile menu -->
-      <div x-show="menuOpen" 
-           x-transition:enter="transition ease-out duration-300"
-           x-transition:enter-start="opacity-0 transform -translate-y-4"
-           x-transition:enter-end="opacity-100 transform translate-y-0"
-           x-transition:leave="transition ease-in duration-300"
-           x-transition:leave-start="opacity-100 transform translate-y-0"
-           x-transition:leave-end="opacity-0 transform -translate-y-4"
-           class="md:hidden py-2">
-        <a href="#home" @click="menuOpen = false" class="block py-3 text-white hover:text-orange-400 transition-all duration-300">Home</a>
-        <a href="#about" @click="menuOpen = false" class="block py-3 text-white hover:text-orange-400 transition-all duration-300">About</a>
-        <a href="#skills" @click="menuOpen = false" class="block py-3 text-white hover:text-orange-400 transition-all duration-300">Skills</a>
-        <a href="#projects" @click="menuOpen = false" class="block py-3 text-white hover:text-orange-400 transition-all duration-300">Projects</a>
-        <a href="#contact" @click="menuOpen = false" class="block py-3 text-white hover:text-orange-400 transition-all duration-300">Contact</a>
       </div>
     </div>
-  </nav>
 
-  <!-- Hero section -->
-  <header id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
-    <div class="absolute inset-0 z-0">
-      <div class="absolute inset-0 bg-gradient-to-b from-black to-transparent opacity-70"></div>
-    </div>
-    
-    <div class="container mx-auto px-6 relative z-10">
-      <div class="flex flex-col items-center text-center">
-        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-orange-500 to-yellow-500 p-1 mb-6 animate-float">
-          <div class="bg-black rounded-full overflow-hidden w-full h-full">
-            <img src="profile.jpg" alt="Fikry Efendi" class="w-full h-full object-cover">
-          </div>
-        </div>
-        
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 fade-in">
-          <span class="block">Hello, I'm</span>
-          <span class="text-gradient typing-effect">Fikry Efendi</span>
-        </h1>
-        
-        <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl fade-in-delay">
-          <span class="typewriter">A Software Engineer Student specializing in Web Development</span>
-        </p>
-        
-        <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in-delay-2">
-          <a href="#projects" class="btn-gradient px-8 py-3 rounded-full text-white font-medium hover-target">
-            View My Work
-          </a>
-          <a href="#contact" class="px-8 py-3 rounded-full border-2 border-white text-white font-medium transition hover:bg-white hover:text-black hover-target">
-            Contact Me
-          </a>
-        </div>
-        
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 fade-in-delay-3">
-          <a href="#about" class="animate-bounce block">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-            </svg>
-          </a>
-        </div>
+    <div class="proj-card reveal">
+      <div class="proj-thumb">
+        <img src="nautica.jpg" alt="Review Nautica Voyage" loading="lazy">
+        <div class="p-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Content Writing</div>
+        <h3 class="proj-name">Review Nautica Voyage</h3>
+        <p class="proj-desc">Artikel review mendalam tentang parfum Nautica Voyage — fresh, maskulin, dan budget-friendly untuk pemakaian sehari-hari. Diterbitkan di NobleSCENT.</p>
+        <div class="proj-techs"><span>Writing</span><span>Review</span><span>Blog</span></div>
+        <a href="https://www.noblescent.site/2026/03/04/7-alasan-kenapa-kamu-harus-mereview-nautica-voyage-parfum-fresh-maskulin-yang-segar-dan-budget-friendly-untuk-dipakai-sehari-harimakai-parfum-nautica-voyage/" target="_blank" rel="noopener" class="proj-link">
+          Baca Artikel
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
       </div>
     </div>
-  </header>
 
-  <!-- About section -->
-  <section id="about" class="py-24 bg-black bg-opacity-80">
-    <div class="container mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-16">
-        <span class="text-gradient">About Me</span>
-      </h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="reveal-left">
-          <div class="bg-gray-900 bg-opacity-50 rounded-lg p-6 shadow-xl border border-gray-800">
-            <p class="text-lg text-gray-300 leading-relaxed mb-6">
-              Halo, saya <span class="text-gradient font-medium">Muhammad Fikry Efendi</span>. Saya lahir di Pekanbaru dan saat ini
-              sedang menempuh pendidikan sebagai mahasiswa Teknik Informatika di
-              <span class="text-gradient font-medium">Universitas Riau angkatan 24</span>.
-            </p>
-            <p class="text-lg text-gray-300 leading-relaxed mb-6">
-              Saya memiliki minat yang besar dalam pengembangan web dan sedang belajar mendesain 
-              website untuk mengupload portofolio saya. Saya selalu bersemangat untuk mempelajari 
-              hal-hal baru dan mengembangkan keterampilan saya dalam bidang teknologi informasi.
-            </p>
-            <div class="flex flex-wrap gap-3">
-              <span class="bg-orange-600 bg-opacity-30 text-orange-300 px-3 py-1 rounded-full text-sm">HTML/CSS</span>
-              <span class="bg-orange-600 bg-opacity-30 text-orange-300 px-3 py-1 rounded-full text-sm">JavaScript</span>
-              <span class="bg-orange-600 bg-opacity-30 text-orange-300 px-3 py-1 rounded-full text-sm">UI/UX Design</span>
-              <span class="bg-orange-600 bg-opacity-30 text-orange-300 px-3 py-1 rounded-full text-sm">Figma</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="reveal-right">
-          <div class="relative">
-            <div class="absolute -inset-4 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-lg blur opacity-20 animate-pulse"></div>
-            <div class="relative bg-gray-900 bg-opacity-90 rounded-lg overflow-hidden shadow-xl">
-              <img src="karina.jpg" alt="Fikry Efendi" class="w-full h-auto" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
-              <div class="absolute bottom-0 left-0 right-0 p-6">
-                <h3 class="text-2xl font-bold mb-2">Muhammad Fikry Efendi</h3>
-                <p class="text-gray-300">Software Engineer Student</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="proj-placeholder reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>Projek berikutnya segera hadir</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="s-label reveal">Contact</div>
+  <h2 class="s-title reveal" style="margin-bottom:20px">Mari terhubung</h2>
+  <div class="contact-layout">
+    <div class="reveal">
+      <h2 class="c-heading">Punya ide?<br>Ayo ngobrol<span style="color:var(--accent)">.</span></h2>
+      <p class="c-sub">Saya selalu terbuka untuk diskusi, kolaborasi, atau sekadar say hi. Hubungi lewat channel mana pun di bawah.</p>
+      <div class="c-links">
+        <a href="mailto:fikry.efendi2336@gmail.com" class="c-link">
+          <span class="c-platform">Email</span>
+          <span class="c-val">fikry.efendi2336@gmail.com</span>
+          <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
+        </a>
+        <a href="https://wa.me/6285668703124" target="_blank" rel="noopener" class="c-link">
+          <span class="c-platform">WA</span>
+          <span class="c-val">+62 856-6870-3124</span>
+          <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
+        </a>
+        <a href="https://www.instagram.com/fikry.ef/" target="_blank" rel="noopener" class="c-link">
+          <span class="c-platform">IG</span>
+          <span class="c-val">@fikry.ef</span>
+          <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
+        </a>
+        <a href="https://github.com/fikryefendi" target="_blank" rel="noopener" class="c-link">
+          <span class="c-platform">GitHub</span>
+          <span class="c-val">fikryefendi</span>
+          <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
+        </a>
       </div>
     </div>
-  </section>
-
-  <!-- Skills section -->
-  <section id="skills" class="py-24 bg-gradient-to-b from-black to-gray-900">
-    <div class="container mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-16">
-        <span class="text-gradient">My Skills</span>
-      </h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
-        <div class="reveal-left">
-          <h3 class="text-2xl font-bold mb-8">Technical Skills</h3>
-          
-          <div class="space-y-6">
-            <div>
-              <div class="flex justify-between mb-2">
-                <span class="font-medium">HTML & CSS</span>
-                <span>70%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="70%"></div>
-              </div>
-            </div>
-            
-            <div>
-              <div class="flex justify-between mb-2">
-                <span class="font-medium">JavaScript</span>
-                <span>40%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="40%"></div>
-              </div>
-            </div>
-            
-            <div>
-              <div class="flex justify-between mb-2">
-                <span class="font-medium">UI/UX Design</span>
-                <span>80%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="80%"></div>
-              </div>
-            </div>
-            
-            <div>
-              <div class="flex justify-between mb-2">
-                <span class="font-medium">Figma</span>
-                <span>90%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="90%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="reveal-right">
-          <h3 class="text-2xl font-bold mb-8">Tools & Technologies</h3>
-          
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
-            <div class="bg-gray-800 bg-opacity-80 rounded-lg p-4 text-center hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1">
-              <i class="fab fa-html5 text-4xl mb-3 text-orange-400"></i>
-              <p>HTML5</p>
-            </div>
-            
-            <div class="bg-gray-800 bg-opacity-80 rounded-lg p-4 text-center hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1">
-              <i class="fab fa-css3-alt text-4xl mb-3 text-blue-400"></i>
-              <p>CSS3</p>
-            </div>
-            
-            <div class="bg-gray-800 bg-opacity-80 rounded-lg p-4 text-center hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1">
-              <i class="fab fa-js text-4xl mb-3 text-yellow-400"></i>
-              <p>JavaScript</p>
-            </div>
-            
-            <div class="bg-gray-800 bg-opacity-80 rounded-lg p-4 text-center hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1">
-              <i class="fab fa-figma text-4xl mb-3 text-purple-400"></i>
-              <p>Figma</p>
-            </div>
-            
-            <div class="bg-gray-800 bg-opacity-80 rounded-lg p-4 text-center hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1">
-              <i class="fab fa-github text-4xl mb-3 text-gray-300"></i>
-              <p>GitHub</p>
-            </div>
-            
-            <div class="bg-gray-800 bg-opacity-80 rounded-lg p-4 text-center hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1">
-              <i class="fas fa-code text-4xl mb-3 text-green-400"></i>
-              <p>VS Code</p>
-            </div>
-          </div>
-        </div>
+    <div class="reveal">
+      <div class="c-form">
+        <h3>Kirim Pesan</h3>
+        <form id="cf">
+          <div class="fg"><label>Nama</label><input type="text" name="name" placeholder="Nama kamu" required autocomplete="name"></div>
+          <div class="fg"><label>Email</label><input type="email" name="email" placeholder="email@contoh.com" required autocomplete="email"></div>
+          <div class="fg"><label>Pesan</label><textarea name="message" placeholder="Tulis sesuatu..." required></textarea></div>
+          <button type="submit" class="c-submit magnetic">Kirim →</button>
+        </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Projects section -->
-  <section id="projects" class="py-24 bg-black bg-opacity-80">
-    <div class="container mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-16">
-        <span class="text-gradient">My Projects</span>
-      </h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <!-- Project 1 -->
-      <div class="project-card card-hover bg-gray-900 rounded-lg overflow-hidden shadow-lg">
-        <div class="relative overflow-hidden group">
-          <img src="project1.jpg" alt="UTS Sistem Multimedia" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
-          <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-white mb-2">UTS SISTEM MULTIMEDIA</h3>
-              <p class="text-gray-300 text-sm">Laporan dari tugas UTS matakuliah Sistem Multimedia saya.</p>
-            </div>
-          </div>
-        </div>
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gradient mb-3">UTS SISTEM MULTIMEDIA</h3>
-          <p class="text-gray-300 mb-4">Ini adalah laporan dari tugas UTS matakuliah Sistem Multimedia saya.</p>
-          <a href="project1.html" class="btn-gradient inline-block px-6 py-2 rounded-full text-white font-medium text-sm">View Details</a>
-        </div>
-      </div>
+</main>
 
-      <!-- Project 2 -->
-      <div class="project-card card-hover bg-gray-900 rounded-lg overflow-hidden shadow-lg">
-        <div class="relative overflow-hidden group">
-          <img src="project2.jpg" alt="Desain By Figma" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
-          <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-white mb-2">DESAIN BY FIGMA</h3>
-              <p class="text-gray-300 text-sm">Projek desain prototype dari sebuah software mobile streaming film.</p>
-            </div>
-          </div>
-        </div>
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gradient mb-3">DESAIN BY FIGMA</h3>
-          <p class="text-gray-300 mb-4">Ini adalah projek saya membuat desain prototype dari sebuah software mobile streaming film.</p>
-          <a href="https://www.figma.com/proto/eT5I6PVOC0PD2cj9UPNGI0/Projek-PT?node-id=2-3&t=8cQa6UDh73rXgyc4-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A3&show-proto-sidebar=1" class="btn-gradient inline-block px-6 py-2 rounded-full text-white font-medium text-sm">View Details</a>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="project-card card-hover bg-gray-900 rounded-lg overflow-hidden shadow-lg">
-        <div class="relative overflow-hidden group">
-          <img src="nautica.jpg" alt="E-Commerce Design" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
-          <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-white mb-2">Review Parfum</h3>
-              <p class="text-gray-300 text-sm">Review parfum terbaru dan ulasan lengkap.</p>
-            </div>
-          </div>
-        </div>
-        <div class="p-6">
-          <h3 class="text-xl font-bold text-gradient mb-3">Review Parfum</h3>
-          <p class="text-gray-300 mb-4">Review Nautica Voyage – Parfum Fresh Maskulin yang Segar dan Budget Friendly untuk Dipakai Sehari-hari</p>
-          <a href="https://www.noblescent.site/2026/03/04/7-alasan-kenapa-kamu-harus-mereview-nautica-voyage-parfum-fresh-maskulin-yang-segar-dan-budget-friendly-untuk-dipakai-sehari-harimakai-parfum-nautica-voyage/" class="btn-gradient inline-block px-6 py-2 rounded-full text-white font-medium text-sm">View Details</a>
-        </div>
-      </div>
-      </div>
+<footer>
+  <div class="f-inner">
+    <p>&copy; 2025 Fikry Efendi</p>
+    <div class="f-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/fikryefendi" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <!-- Contact section -->
-  <section id="contact" class="py-24 bg-gradient-to-t from-black to-gray-900 relative overflow-hidden">
-    <div class="container mx-auto px-6 relative z-10">
-      <h2 class="text-4xl font-bold text-center mb-16">
-        <span class="text-gradient">Get In Touch</span>
-      </h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="reveal-left">
-          <div class="bg-gray-900 bg-opacity-90 rounded-lg p-8 shadow-xl border border-gray-800">
-            <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
-            
-            <div class="space-y-6">
-              <div class="flex items-start space-x-4">
-                <div class="bg-gradient-to-br from-orange-500 to-yellow-500 p-3 rounded-md">
-                  <i class="fas fa-envelope text-white"></i>
-                </div>
-                <div>
-                  <h4 class="font-medium mb-1">Email</h4>
-                  <a href="mailto:fikry.efendi2336@gmail.com" class="text-gray-300 hover:text-orange-400 transition-colors duration-300">fikry.efendi2336@gmail.com</a>
-                </div>
-              </div>
-              
-              <div class="flex items-start space-x-4">
-                <div class="bg-gradient-to-br from-orange-500 to-yellow-500 p-3 rounded-md">
-                  <i class="fab fa-whatsapp text-white"></i>
-                </div>
-                <div>
-                  <h4 class="font-medium mb-1">WhatsApp</h4>
-                  <a href="https://wa.me/6285668703124" class="text-gray-300 hover:text-orange-400 transition-colors duration-300">+62 856-6870-3124</a>
-                </div>
-              </div>
-              
-              <div class="flex items-start space-x-4">
-                <div class="bg-gradient-to-br from-orange-500 to-yellow-500 p-3 rounded-md">
-                  <i class="fab fa-instagram text-white"></i>
-                </div>
-                <div>
-                  <h4 class="font-medium mb-1">Instagram</h4>
-                  <a href="https://www.instagram.com/fikry.ef/" class="text-gray-300 hover:text-orange-400 transition-colors duration-300">@fikry.ef</a>
-                </div>
-              </div>
-            </div>
-            
-            <div class="mt-10">
-              <h3 class="text-xl font-bold mb-4">Follow Me</h3>
-              <div class="flex space-x-4">
-                <a href="https://www.instagram.com/fikry.ef/" class="social-icon hover-target">
-                  <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center transition-all duration-300 hover:bg-orange-500">
-                    <i class="fab fa-instagram"></i>
-                  </div>
-                </a>
-                <a href="mailto:fikry.efendi2336@gmail.com" class="social-icon hover-target">
-                  <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center transition-all duration-300 hover:bg-orange-500">
-                    <i class="fas fa-envelope"></i>
-                  </div>
-                </a>
-                <a href="https://wa.me/6285668703124" class="social-icon hover-target">
-                  <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center transition-all duration-300 hover:bg-orange-500">
-                    <i class="fab fa-whatsapp"></i>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="reveal-right">
-          <div class="bg-gray-900 bg-opacity-90 rounded-lg p-8 shadow-xl border border-gray-800">
-            <h3 class="text-2xl font-bold mb-6">Send Me a Message</h3>
-            
-            <form id="contact-form">
-              <div class="mb-6">
-                <label for="name" class="block mb-2 text-sm font-medium text-gray-300">Your Name</label>
-                <input type="text" id="name" class="bg-gray-800 border border-gray-700 text-white rounded-lg block w-full p-3 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all">
-              </div>
-              <div class="mb-6">
-                <label for="email" class="block mb-2 text-sm font-medium text-gray-300">Your Email</label>
-                <input type="email" id="email" class="bg-gray-800 border border-gray-700 text-white rounded-lg block w-full p-3 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all">
-              </div>
-              <div class="mb-6">
-                <label for="message" class="block mb-2 text-sm font-medium text-gray-300">Your Message</label>
-                <textarea id="message" rows="5" class="bg-gray-800 border border-gray-700 text-white rounded-lg block w-full p-3 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"></textarea>
-              </div>
-              <button type="submit" class="btn-gradient w-full py-3 px-6 rounded-lg font-medium hover-target">
-                Send Message
-              </button>
-            </form>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            
-              <!-- Footer -->
-              <footer class="py-6 bg-black">
-                <div class="container mx-auto px-6">
-                  <div class="flex flex-col md:flex-row justify-between items-center">
-                    <div class="mb-4 md:mb-0">
-                      <p>&copy; 2025 Muhammad Fikry Efendi. All rights reserved.</p>
-                    </div>
-                    <div class="flex space-x-4">
-                      <a href="#home" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a>
-                      <a href="#about" class="text-gray-400 hover:text-white transition-colors duration-300">About</a>
-                      <a href="#projects" class="text-gray-400 hover:text-white transition-colors duration-300">Projects</a>
-                      <a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a>
-                    </div>
-                  </div>
-                </div>
-              </footer>
-            
-              <!-- Back to top button -->
-              <div id="back-to-top" class="fixed bottom-8 right-8 bg-gradient-to-r from-orange-500 to-yellow-500 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer shadow-lg opacity-0 transition-opacity duration-300 hover:shadow-xl hover-target" style="z-index: 50;">
-                <i class="fas fa-arrow-up text-white"></i>
-              </div>
-            
-              <script>
-                // Initialize GSAP and ScrollTrigger
-                gsap.registerPlugin(ScrollTrigger);
-                
-                // Custom cursor
-                document.addEventListener('DOMContentLoaded', function() {
-                  const cursor = document.querySelector('.custom-cursor');
-                  const cursorDot = document.querySelector('.cursor-dot');
-                  
-                  document.addEventListener('mousemove', function(e) {
-                    if (cursor && cursorDot) {
-                      gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
-                      gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.03 });
-                    }
-                  });
-                  
-                  // Show cursor only on desktop
-                  if (window.innerWidth > 768) {
-                    cursor.style.display = 'block';
-                    cursorDot.style.display = 'block';
-                  }
-                });
-                
-                // Typing effect for hero section
-                document.addEventListener('DOMContentLoaded', function() {
-                  const typewriterElement = document.querySelector('.typewriter');
-                  
-                  if (typewriterElement) {
-                    const text = typewriterElement.textContent;
-                    typewriterElement.textContent = '';
-                    
-                    let i = 0;
-                    function typeWriter() {
-                      if (i < text.length) {
-                        typewriterElement.textContent += text.charAt(i);
-                        i++;
-                        setTimeout(typeWriter, 60);
-                      }
-                    }
-                    
-                    setTimeout(typeWriter, 1000);
-                  }
-                });
-                
-                // Fade in animations on scroll
-                document.addEventListener('DOMContentLoaded', function() {
-                  // Reveal animations
-                  gsap.utils.toArray('.reveal-left').forEach(section => {
-                    gsap.fromTo(section, {
-                      x: -100,
-                      opacity: 0
-                    }, {
-                      x: 0,
-                      opacity: 1,
-                      duration: 1,
-                      ease: 'power2.out',
-                      scrollTrigger: {
-                        trigger: section,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none'
-                      }
-                    });
-                  });
-                  
-                  gsap.utils.toArray('.reveal-right').forEach(section => {
-                    gsap.fromTo(section, {
-                      x: 100,
-                      opacity: 0
-                    }, {
-                      x: 0,
-                      opacity: 1,
-                      duration: 1,
-                      ease: 'power2.out',
-                      scrollTrigger: {
-                        trigger: section,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none'
-                      }
-                    });
-                  });
-                  
-                  // Animate project cards
-                  gsap.utils.toArray('.project-card').forEach((card, i) => {
-                    gsap.fromTo(card, {
-                      y: 100,
-                      opacity: 0
-                    }, {
-                      y: 0,
-                      opacity: 1,
-                      duration: 0.8,
-                      delay: i * 0.2,
-                      ease: 'power2.out',
-                      scrollTrigger: {
-                        trigger: card,
-                        start: 'top 90%',
-                        toggleActions: 'play none none none'
-                      }
-                    });
-                  });
-                  
-                  // Animate skill bars
-                  gsap.utils.toArray('.skill-progress').forEach(progress => {
-                    const width = progress.getAttribute('data-width');
-                    gsap.to(progress, {
-                      scaleX: width.replace('%', '') / 100,
-                      duration: 1.5,
-                      ease: 'power2.out',
-                      scrollTrigger: {
-                        trigger: progress,
-                        start: 'top 90%',
-                        toggleActions: 'play none none none'
-                      }
-                    });
-                  });
-                });
-                
-                // Back to top button
-                document.addEventListener('DOMContentLoaded', function() {
-                  const backToTopButton = document.getElementById('back-to-top');
-                  
-                  window.addEventListener('scroll', function() {
-                    if (window.pageYOffset > 300) {
-                      backToTopButton.style.opacity = '1';
-                    } else {
-                      backToTopButton.style.opacity = '0';
-                    }
-                  });
-                  
-                  backToTopButton.addEventListener('click', function() {
-                    window.scrollTo({
-                      top: 0,
-                      behavior: 'smooth'
-                    });
-                  });
-                });
-                
-                // Update current section in navbar
-                document.addEventListener('DOMContentLoaded', function() {
-                  const sections = document.querySelectorAll('section, header');
-                  
-                  window.addEventListener('scroll', function() {
-                    let current = '';
-                    
-                    sections.forEach(section => {
-                      const sectionTop = section.offsetTop;
-                      const sectionHeight = section.clientHeight;
-                      
-                      if (pageYOffset >= (sectionTop - 200)) {
-                        current = section.getAttribute('id');
-                      }
-                    });
-                    
-                    // Update Alpine.js data
-                    if (current) {
-                      document.querySelectorAll('[x-data]').forEach(el => {
-                        if (el.__x) {
-                          el.__x.$data.section = current;
-                        }
-                      });
-                    }
-                  });
-                });
-                
-                // Form submission (prevent default)
-                document.addEventListener('DOMContentLoaded', function() {
-                  const form = document.getElementById('contact-form');
-                  if (form) {
-                    form.addEventListener('submit', function(e) {
-                      e.preventDefault();
-                      
-                      // Show success message (in a real implementation, you'd send the form data to a server)
-                      const formData = new FormData(form);
-                      const name = formData.get('name');
-                      
-                      alert(`Thanks for your message, ${name || 'there'}! I'll get back to you soon.`);
-                      form.reset();
-                    });
-                  }
-                });
-              </script>
-            </body>
-            </html>
+<script>
+// ── Scroll Progress Bar ──
+const prog = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (h > 0 ? (scrollY / h * 100) : 0) + '%';
+}, { passive: true });
+
+// ── Nav scroll ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', scrollY > 40);
+}, { passive: true });
+
+// ── Mobile nav toggle & backdrop ──
+const tg = document.getElementById('navToggle');
+const lk = document.getElementById('navLinks');
+
+function toggleNav() {
+  const isOpen = lk.classList.toggle('open');
+  tg.classList.toggle('active', isOpen);
+  tg.setAttribute('aria-expanded', isOpen);
+  document.body.classList.toggle('nav-locked', isOpen);
+}
+
+function closeNav() {
+  lk.classList.remove('open');
+  tg.classList.remove('active');
+  tg.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('nav-locked');
+}
+
+tg.addEventListener('click', toggleNav);
+
+// Close menu when clicking outside or pressing Escape
+lk.addEventListener('click', (e) => {
+  if (e.target === lk) closeNav();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeNav();
+});
+
+// ── Reveal on scroll ──
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('vis');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── Counter Animation ──
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const step = () => {
+        current++;
+        el.textContent = current + suffix;
+        if (current < target) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      countObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+// ── Bento Card Glow Follow Mouse (Desktop only) ──
+const isDesktopHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (isDesktopHover) {
+  document.querySelectorAll('.bento-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--mouse-y', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Magnetic hover for buttons
+  document.querySelectorAll('.magnetic').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.15;
+      const y = (e.clientY - r.top - r.height / 2) * 0.15;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
+// ── Toolkit Filter ──
+const filterBtns = document.querySelectorAll('.tk-filter-btn');
+const tkCards = document.querySelectorAll('.tk-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    tkCards.forEach(card => {
+      if (f === 'all' || card.dataset.cat === f) {
+        card.style.display = '';
+        card.style.animation = 'fadeScale .35s ease forwards';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ── Particles ──
+(function createParticles() {
+  const container = document.getElementById('particles');
+  const count = window.innerWidth <= 600 ? 20 : 35;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 2.5 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    container.appendChild(p);
+  }
+})();
+
+// ── Smooth Section Active Link ──
+const sections = document.querySelectorAll('section[id], div[id="toolkit"]');
+const navLinksA = document.querySelectorAll('.n-links a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (scrollY >= s.offsetTop - 180) current = s.id;
+  });
+  navLinksA.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+  });
+}, { passive: true });
+
+// ── Form Submit ──
+document.getElementById('cf').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const n = this.elements.name.value;
+  alert('Terima kasih, ' + n + '! Pesan sudah terkirim.');
+  this.reset();
+});
+
+// ── Keyframes for filter animation ──
+const styleSheet = document.createElement('style');
+styleSheet.textContent = '@keyframes fadeScale{from{opacity:0;transform:scale(.92) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}';
+document.head.appendChild(styleSheet);
+</script>
+</body>
+</html>
