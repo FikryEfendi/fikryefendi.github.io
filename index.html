@@ -773,16 +773,24 @@
     }
 
     .stat-num {
-      font-family: var(--px-head);
-      font-size: 2rem;
-      font-weight: 700;
+      font-family: var(--px-hud);
+      font-size: 1.7rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
       color: var(--purple);
       line-height: 1;
     }
 
+    .bc-stat2 {
+      box-shadow: 5px 5px 0 var(--pink);
+    }
+
     .bc-stat2 .stat-num {
       color: var(--pink);
-      text-shadow: 2px 2px 0 var(--ink)
+    }
+
+    .bc-stat2:hover {
+      box-shadow: 7px 7px 0 var(--pink);
     }
 
     .stat-label {
@@ -790,7 +798,7 @@
       font-size: .58rem;
       color: var(--ink);
       text-transform: uppercase;
-      line-height: 1.4;
+      line-height: 1.45;
       text-align: right;
     }
 
@@ -838,8 +846,8 @@
       .bc-stat {
         flex-direction: column;
         text-align: center;
-        padding: 14px 10px;
-        gap: 4px
+        padding: 14px 8px;
+        gap: 6px
       }
 
       .stat-label {
@@ -848,7 +856,7 @@
       }
 
       .stat-num {
-        font-size: 1.55rem
+        font-size: 1.15rem
       }
     }
 
