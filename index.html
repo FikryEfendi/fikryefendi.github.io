@@ -1,216 +1,151 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Fikry Efendi | Pixel Portfolio</title>
-  <meta name="description"
-    content="Muhammad Fikry Efendi — Mahasiswa Teknik Informatika Universitas Riau, Bank Indonesia Scholarship Awardee (GenBI), OOP Lab Assistant, Web & Python/Java Developer.">
+  <title>Muhammad Fikry Efendi — Comic Portfolio</title>
+  <meta name="description" content="Portofolio Muhammad Fikry Efendi — Mahasiswa Teknik Informatika Universitas Riau, Penerima Beasiswa Bank Indonesia (GenBI), Asisten Praktikum PBO, dan pengembang web.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
-      box-sizing: border-box
+      box-sizing: border-box;
     }
 
     :root {
-      /* 3 Core Palette Colors */
-      --cream: #f7f4ef;
-      --purple: #6a3df5;
-      --pink: #ff4fb2;
+      /* Classic Graphic Novel / Print Comic Palette */
+      --paper: #fbf6e8;       /* Warm vintage comic newsprint */
+      --panel: #fffdf8;       /* Clean bright comic panel card */
+      --gutter: #f1e9d4;      /* Recessed cream strip */
+      --ink: #18181b;         /* Deep graphic-novel ink */
+      --ink-2: #3f3d38;       /* Crisp comfortable body ink */
+      --ink-3: #6b665d;       /* Muted metadata ink */
 
-      /* Supporting Structural & Contrast Tokens */
-      --paper: #ffffff;
-      --cream-dim: #ece6dc;
-      --purple-soft: #e8e0ff;
-      --purple-mid: #9b7dff;
-      --purple-deep: #4920c9;
-      --pink-soft: #ffe0f1;
-      --ink: #1a1333;
-      --ink-muted: #4e456e;
+      --yellow: #ffd23f;      /* Goldenrod comic caption box */
+      --yellow-soft: #fff2be;
+      --red: #d93829;         /* Classic comic crimson-vermilion */
+      --red-hover: #c02b1d;
+      --blue: #1d5ec4;        /* Classic comic hero cobalt blue */
+      --blue-soft: #e4eeff;
 
-      --px-head: 'Pixelify Sans', system-ui, sans-serif;
-      --px-hud: 'Silkscreen', monospace;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --comic: 'Bangers', system-ui, sans-serif;
       --mono: 'JetBrains Mono', monospace;
+
+      --border-w: 2.5px;
+      --shadow-sm: 4px 4px 0 var(--ink);
+      --shadow-md: 6px 6px 0 var(--ink);
+      --shadow-lg: 8px 8px 0 var(--ink);
     }
 
     ::selection {
-      background: var(--pink);
-      color: var(--ink)
+      background: var(--yellow);
+      color: var(--ink);
     }
 
     html {
       scroll-behavior: smooth;
-      background: var(--cream)
+      background: var(--paper);
     }
 
     body {
-      font-family: var(--mono);
-      background: var(--cream);
-      color: var(--ink-muted);
+      font-family: var(--sans);
+      background-color: var(--paper);
+      /* Subtle Ben-Day comic halftone texture on page margin */
+      background-image: radial-gradient(rgba(24, 24, 27, 0.065) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      color: var(--ink-2);
+      line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
-      line-height: 1.6;
     }
 
     body.nav-locked {
-      overflow: hidden
+      overflow: hidden;
     }
 
     a {
       color: inherit;
-      text-decoration: none
+      text-decoration: none;
     }
 
     img {
       display: block;
-      max-width: 100%
+      max-width: 100%;
     }
 
     button {
       cursor: pointer;
-      font-family: inherit
+      font-family: inherit;
     }
 
-    svg {
-      shape-rendering: crispEdges
-    }
-
-    /* ══ SCROLL PROGRESS ══ */
+    /* ══ SCROLL READING BAR ══ */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       height: 4px;
-      background: linear-gradient(90deg, var(--purple), var(--pink));
-      z-index: 250;
       width: 0;
-      transition: width .1s linear;
+      background: linear-gradient(90deg, var(--red) 0%, var(--yellow) 50%, var(--blue) 100%);
+      border-bottom: 1.5px solid var(--ink);
+      z-index: 300;
+      transition: width 0.1s linear;
     }
 
-    /* ══ PIXEL UTILITY PRIMITIVES ══ */
-    .px-box {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink);
+    /* ══ COMIC PRIMITIVES ══ */
+    .comic-panel {
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
       position: relative;
     }
 
-    .px-win {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
-      position: relative;
-    }
-
-    .px-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border-bottom: 3px solid var(--ink);
-      background: var(--purple);
-      color: var(--cream);
-      font-family: var(--px-hud);
-      font-size: .62rem;
-      letter-spacing: .05em;
-      user-select: none;
-    }
-
-    .px-bar.pink {
-      background: var(--pink);
-      color: var(--ink);
-    }
-
-    .px-bar.cream {
-      background: var(--cream-dim);
-      color: var(--ink);
-    }
-
-    .px-dots {
-      display: flex;
-      gap: 5px;
-      align-items: center
-    }
-
-    .px-dots span {
-      width: 10px;
-      height: 10px;
-      border: 2px solid var(--ink);
-      background: var(--cream);
-      display: inline-block;
-    }
-
-    .px-dots span.d-pink {
-      background: var(--pink)
-    }
-
-    .px-dots span.d-purple {
-      background: var(--purple)
-    }
-
-    /* Push Buttons */
-    .btn-px {
+    .btn-comic {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
-      font-family: var(--px-hud);
-      font-size: .72rem;
-      letter-spacing: .04em;
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--ink);
-      transition: transform .12s, box-shadow .12s, background .15s;
-      min-height: 44px;
-      text-transform: uppercase;
+      padding: 12px 22px;
+      border: var(--border-w) solid var(--ink);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 46px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
     }
 
-    .btn-px-purple {
-      background: var(--purple);
-      color: var(--cream)
-    }
-
-    .btn-px-purple:hover {
-      background: #7b52ff;
+    .btn-comic:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--ink)
+      box-shadow: 6px 6px 0 var(--ink);
     }
 
-    .btn-px-pink {
-      background: var(--pink);
-      color: var(--ink)
+    .btn-comic:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
     }
 
-    .btn-px-pink:hover {
-      background: #ff6fc0;
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--ink)
+    .btn-red {
+      background: var(--red);
+      color: var(--panel);
     }
 
-    .btn-px-cream {
-      background: var(--cream);
-      color: var(--ink)
+    .btn-red:hover {
+      background: var(--red-hover);
     }
 
-    .btn-px-cream:hover {
-      background: var(--paper);
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--purple)
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
     }
 
-    .btn-px:active {
-      transform: translate(3px, 3px) !important;
-      box-shadow: 1px 1px 0 var(--ink) !important
+    .btn-yellow:hover {
+      background: #ffda5e;
     }
 
     /* ══ NAVBAR ══ */
@@ -221,19 +156,19 @@
       right: 0;
       z-index: 200;
       padding: 14px 0;
-      transition: padding .25s, background .25s;
+      transition: padding 0.25s ease, background 0.25s ease;
     }
 
     nav.scrolled {
       padding: 10px 0;
-      background: rgba(247, 244, 239, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 3px solid var(--ink);
+      background: rgba(251, 246, 232, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: var(--border-w) solid var(--ink);
     }
 
     nav .wrap {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
       display: flex;
@@ -244,144 +179,137 @@
     .n-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-family: var(--px-head);
-      font-weight: 700;
-      font-size: 1.3rem;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--yellow);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
       color: var(--ink);
-      background: var(--paper);
-      padding: 5px 12px;
-      border: 3px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--purple);
+      transform: rotate(-1deg);
       position: relative;
       z-index: 220;
-      transition: transform .15s, box-shadow .15s;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .n-brand:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--pink)
-    }
-
-    .n-brand .px-led {
-      width: 10px;
-      height: 10px;
-      background: var(--pink);
-      border: 2px solid var(--ink);
-      animation: blinkSq 1.4s steps(2, end) infinite;
+      transform: rotate(0deg) translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--red);
     }
 
     .n-brand span {
-      color: var(--purple)
-    }
-
-    @keyframes blinkSq {
-      0% {
-        background: var(--pink)
-      }
-
-      50% {
-        background: var(--purple)
-      }
+      color: var(--red);
     }
 
     .n-links {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
       list-style: none;
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--ink);
-      padding: 5px 8px;
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      padding: 4px 6px;
     }
 
     .n-links a {
-      font-family: var(--px-hud);
-      font-size: .62rem;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--ink);
-      padding: 6px 10px;
-      display: inline-block;
-      transition: background .15s, color .15s;
+      padding: 6px 12px;
+      border-radius: 6px;
       border: 2px solid transparent;
+      display: inline-block;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .n-links a:hover {
-      background: var(--pink-soft);
+      background: var(--yellow);
       border-color: var(--ink);
     }
 
     .n-links a.active {
-      background: var(--purple);
-      color: var(--cream);
+      background: var(--blue);
+      color: var(--panel);
       border-color: var(--ink);
     }
 
     /* Mobile Hamburger */
     .n-toggle {
       display: none;
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--ink);
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
       width: 44px;
       height: 44px;
-      padding: 8px;
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--ink);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       position: relative;
       z-index: 220;
-    }
-
-    .n-toggle span {
-      width: 20px;
-      height: 3px;
-      background: var(--ink);
-      transition: transform .2s steps(4), opacity .15s;
-      transform-origin: center;
+      transition: background 0.2s;
     }
 
     .n-toggle.active {
-      background: var(--pink)
+      background: var(--yellow);
+    }
+
+    .n-toggle span {
+      width: 19px;
+      height: 2.5px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.18s ease;
     }
 
     .n-toggle.active span:nth-child(1) {
-      transform: translateY(8px) rotate(45deg)
+      transform: translateY(7.5px) rotate(45deg);
     }
 
     .n-toggle.active span:nth-child(2) {
-      opacity: 0
+      opacity: 0;
     }
 
     .n-toggle.active span:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg)
+      transform: translateY(-7.5px) rotate(-45deg);
     }
 
-    @media(max-width:768px) {
+    @media (max-width: 768px) {
+      nav {
+        padding: 12px 0;
+      }
+
       nav .wrap {
-        padding: 0 16px
+        padding: 0 16px;
       }
 
       .n-toggle {
-        display: flex
+        display: flex;
       }
 
       .n-links {
         position: fixed;
         inset: 0;
-        background: var(--cream);
-        background-image: radial-gradient(var(--purple-soft) 2px, transparent 2px);
-        background-size: 20px 20px;
+        background: var(--paper);
+        background-image: radial-gradient(rgba(29, 94, 196, 0.12) 1.5px, transparent 1.5px);
+        background-size: 16px 16px;
         border: 0;
+        border-radius: 0;
         box-shadow: none;
         flex-direction: column;
-        align-items: center;
         justify-content: center;
-        gap: 18px;
+        align-items: center;
+        gap: 16px;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition: opacity .22s;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
         z-index: 210;
         padding: 24px;
       }
@@ -389,759 +317,570 @@
       .n-links.open {
         opacity: 1;
         visibility: visible;
-        pointer-events: all
+        pointer-events: all;
       }
 
       .n-links a {
-        font-size: 1rem;
+        font-size: 1.25rem;
         padding: 12px 28px;
-        background: var(--paper);
-        border: 3px solid var(--ink);
-        box-shadow: 4px 4px 0 var(--ink);
         min-width: 220px;
         text-align: center;
+        background: var(--panel);
+        border: var(--border-w) solid var(--ink);
+        box-shadow: var(--shadow-sm);
       }
 
       .n-links a:hover {
-        background: var(--pink);
-        color: var(--ink)
+        background: var(--yellow);
       }
 
       .n-links a.active {
-        background: var(--purple);
-        color: var(--cream)
+        background: var(--red);
+        color: var(--panel);
       }
     }
 
-    /* ══ HERO PARALLAX STAGE (SKY + MOUNTAINS + HERO BENTO) ══ */
-    .hero-stage {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      padding: 106px 24px 120px;
-      overflow: hidden;
-      background: var(--cream);
-      /* Subtle pixel dot sky matrix */
-      background-image: radial-gradient(rgba(106, 61, 245, 0.14) 1.5px, transparent 1.5px);
-      background-size: 24px 24px;
-      display: flex;
-      align-items: center;
-    }
-
-    .parallax-sky {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .px-layer {
-      position: absolute;
-      left: 0;
-      right: 0;
-      will-change: transform;
-    }
-
-    /* Layer 1: Pixel Sun & Stars */
-    .px-layer-stars {
-      top: 0;
-      height: 100%;
-    }
-
-    .px-sun {
-      position: absolute;
-      top: 11%;
-      right: 10%;
-      width: clamp(96px, 14vw, 170px);
-      height: clamp(96px, 14vw, 170px);
-    }
-
-    .px-star {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      animation: twinkle 2.4s steps(2, end) infinite;
-    }
-
-    .px-star:nth-child(2) {
-      animation-delay: .6s
-    }
-
-    .px-star:nth-child(3) {
-      animation-delay: 1.2s
-    }
-
-    .px-star:nth-child(4) {
-      animation-delay: 1.8s
-    }
-
-    @keyframes twinkle {
-      0% {
-        opacity: 1;
-        transform: scale(1)
-      }
-
-      50% {
-        opacity: .45;
-        transform: scale(.85)
-      }
-    }
-
-    /* Layer 2: Pixel Clouds */
-    .px-layer-clouds {
-      top: 8%;
-      height: 60%;
-    }
-
-    .px-cloud {
-      position: absolute;
-      animation: driftCloud linear infinite alternate;
-    }
-
-    @keyframes driftCloud {
-      from {
-        transform: translateX(-14px)
-      }
-
-      to {
-        transform: translateX(14px)
-      }
-    }
-
-    /* Layer 3: Far Pixel Skyline / Peaks */
-    .px-layer-far {
-      bottom: -10px;
-      height: 260px;
-    }
-
-    .px-layer-far svg {
-      width: 100%;
-      height: 100%
-    }
-
-    /* Layer 4: Near Pixel Hills / Platforms */
-    .px-layer-near {
-      bottom: -12px;
-      height: 165px;
-    }
-
-    .px-layer-near svg {
-      width: 100%;
-      height: 100%
-    }
-
-    /* Hero Content sitting over the parallax world */
-    .hero-inner {
-      max-width: 1160px;
-      width: 100%;
+    /* ══ HERO COMIC SPREAD ══ */
+    .hero {
+      max-width: 1140px;
       margin: 0 auto;
-      position: relative;
-      z-index: 5;
+      padding: 108px 24px 64px;
     }
 
-    .bento {
+    .hero-spread {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
     }
 
-    .bc-main {
-      grid-column: 1/3;
-      grid-row: 1/3;
-      display: flex;
-      flex-direction: column
-    }
-
-    .bc-photo {
-      grid-column: 3/4;
-      grid-row: 1/2;
-      display: flex;
-      flex-direction: column
-    }
-
-    .bc-status {
-      grid-column: 3/4;
-      grid-row: 2/3
-    }
-
-    .bc-stat1 {
-      grid-column: 1/2;
-      grid-row: 3/4
-    }
-
-    .bc-stat2 {
-      grid-column: 2/3;
-      grid-row: 3/4
-    }
-
-    .bc-stat3 {
-      grid-column: 3/4;
-      grid-row: 3/4
-    }
-
-    .bc-main-body {
-      padding: 26px;
+    /* Hero Story Panel */
+    .hero-story {
+      padding: 30px 32px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 16px;
-      flex: 1;
+      justify-content: space-between;
+      gap: 22px;
+      overflow: hidden;
     }
 
-    .hero-tag {
+    .issue-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .caption-box {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      width: fit-content;
-      padding: 5px 10px;
-      background: var(--pink-soft);
+      padding: 5px 12px;
+      background: var(--yellow);
       border: 2px solid var(--ink);
-      font-family: var(--px-hud);
-      font-size: .58rem;
-      color: var(--ink);
-      letter-spacing: .04em;
-    }
-
-    .hero-tag i {
-      width: 8px;
-      height: 8px;
-      background: var(--purple);
-      display: block;
-      animation: blinkSq 1s steps(2, end) infinite;
-    }
-
-    .bc-main h1 {
-      font-family: var(--px-head);
-      font-size: clamp(2rem, 4vw, 3.35rem);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: var(--mono);
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.08;
-      letter-spacing: -.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .bc-main h1 em {
-      font-style: normal;
-      color: var(--purple);
-      background: linear-gradient(transparent 68%, var(--pink) 68%);
-      padding: 0 4px;
+    .caption-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 1.5px solid var(--ink);
     }
 
-    .bc-main p {
-      font-size: .88rem;
-      color: var(--ink-muted);
-      line-height: 1.65;
-      max-width: 540px;
+    /* Speech Bubble Tag */
+    .speech-bubble {
+      position: relative;
+      display: inline-block;
+      padding: 7px 14px;
+      background: var(--panel);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
     }
 
-    .bc-main p strong {
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 18px;
+      width: 12px;
+      height: 12px;
+      background: var(--panel);
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      transform: rotate(45deg);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.1vw, 3.25rem);
+      font-weight: 800;
       color: var(--ink);
-      font-weight: 700
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-top: 12px;
+      margin-bottom: 14px;
     }
 
-    .hero-btns {
+    .hero-title em {
+      font-style: normal;
+      display: inline-block;
+      background: var(--yellow);
+      padding: 0 8px;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--red);
+      transform: rotate(-1deg);
+    }
+
+    .hero-lead {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: var(--ink-2);
+      max-width: 560px;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .hero-actions {
       display: flex;
       gap: 12px;
-      margin-top: 6px;
-      flex-wrap: wrap
+      flex-wrap: wrap;
+      margin-top: 4px;
     }
 
-    /* Photo RPG Frame */
-    .bc-photo-frame {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-      background: var(--cream);
+    /* Hero Stats Comic Strip */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--ink-3);
     }
 
-    .bc-photo-wrap {
-      position: relative;
-      border: 3px solid var(--ink);
-      overflow: hidden;
-      height: 210px;
-      background: var(--purple-soft);
-    }
-
-    .bc-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s steps(6);
-    }
-
-    .bc-photo:hover .bc-photo-wrap img {
-      transform: scale(1.05)
-    }
-
-    .xp-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--px-hud);
-      font-size: .55rem;
-      color: var(--ink);
-    }
-
-    .xp-track {
-      flex: 1;
-      height: 10px;
+    .stat-panel {
       background: var(--paper);
       border: 2px solid var(--ink);
-      padding: 1px;
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .xp-fill {
-      height: 100%;
-      width: 78%;
-      background: repeating-linear-gradient(90deg, var(--purple) 0 8px, var(--pink) 8px 14px);
+    .stat-panel:nth-child(2) {
+      background: var(--yellow-soft);
+      box-shadow: 3px 3px 0 var(--red);
     }
 
-    /* Status Window */
-    .bc-status-body {
+    .stat-panel:nth-child(3) {
+      background: var(--blue-soft);
+      box-shadow: 3px 3px 0 var(--blue);
+    }
+
+    .metric-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-panel:nth-child(1) .metric-val span {
+      color: var(--blue);
+    }
+
+    .stat-panel:nth-child(2) .metric-val span {
+      color: var(--red);
+    }
+
+    .stat-panel:nth-child(3) .metric-val span {
+      color: var(--blue);
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      line-height: 1.3;
+    }
+
+    /* Right Hero Cover Panel */
+    .hero-cover {
       padding: 18px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .st-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: .78rem;
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .st-row svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0
-    }
-
-    .st-sub {
-      font-size: .74rem;
-      color: var(--ink-muted)
-    }
-
-    .st-award {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      background: var(--purple);
-      color: var(--cream);
-      border: 2px solid var(--ink);
-      font-family: var(--px-hud);
-      font-size: .56rem;
-      width: fit-content;
-    }
-
-    .st-avail {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--px-hud);
-      font-size: .55rem;
-      color: var(--ink-muted);
-    }
-
-    .st-avail i {
-      width: 7px;
-      height: 7px;
-      background: var(--pink);
-      border: 1px solid var(--ink);
-      display: block
-    }
-
-    /* Stat Blocks */
-    .bc-stat {
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      transition: transform .15s, box-shadow .15s;
+      gap: 14px;
+      background: var(--panel);
     }
 
-    .bc-stat:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--purple)
-    }
-
-    .stat-num {
-      font-family: var(--px-hud);
-      font-size: 1.7rem;
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      color: var(--purple);
-      line-height: 1;
-    }
-
-    .bc-stat2 {
-      box-shadow: 5px 5px 0 var(--pink);
-    }
-
-    .bc-stat2 .stat-num {
-      color: var(--pink);
-    }
-
-    .bc-stat2:hover {
-      box-shadow: 7px 7px 0 var(--pink);
-    }
-
-    .stat-label {
-      font-family: var(--px-hud);
-      font-size: .58rem;
-      color: var(--ink);
-      text-transform: uppercase;
-      line-height: 1.45;
-      text-align: right;
-    }
-
-    @media(max-width:860px) {
-      .hero-stage {
-        padding: 92px 16px 96px;
-        min-height: auto
-      }
-
-      .bento {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px
-      }
-
-      .bc-main {
-        grid-column: 1/-1;
-        grid-row: auto
-      }
-
-      .bc-photo {
-        grid-column: 1/2;
-        grid-row: auto
-      }
-
-      .bc-status {
-        grid-column: 2/4;
-        grid-row: auto
-      }
-
-      .bc-stat1 {
-        grid-column: 1/2;
-        grid-row: auto
-      }
-
-      .bc-stat2 {
-        grid-column: 2/3;
-        grid-row: auto
-      }
-
-      .bc-stat3 {
-        grid-column: 3/4;
-        grid-row: auto
-      }
-
-      .bc-stat {
-        flex-direction: column;
-        text-align: center;
-        padding: 14px 8px;
-        gap: 6px
-      }
-
-      .stat-label {
-        text-align: center;
-        font-size: .5rem
-      }
-
-      .stat-num {
-        font-size: 1.15rem
-      }
-    }
-
-    @media(max-width:560px) {
-      .bc-main-body {
-        padding: 18px 16px
-      }
-
-      .bc-photo {
-        grid-column: 1/-1
-      }
-
-      .bc-photo-wrap {
-        height: 230px
-      }
-
-      .bc-status {
-        grid-column: 1/-1
-      }
-
-      .hero-btns a {
-        flex: 1 1 calc(50% - 6px)
-      }
-
-      .px-layer-far {
-        height: 170px
-      }
-
-      .px-layer-near {
-        height: 110px
-      }
-    }
-
-    /* ══ FOREGROUND MAIN LAYER (RISING OVER PARALLAX SKYLINE) ══ */
-    .main-layer {
+    .cover-art-wrap {
       position: relative;
-      z-index: 10;
-      background: var(--cream);
-      border-top: 4px solid var(--ink);
-      margin-top: -32px;
-      box-shadow: 0 -14px 0 rgba(106, 61, 245, 0.16);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+      flex: 1;
+      min-height: 280px;
+      background: var(--yellow);
+      background-image: radial-gradient(rgba(217, 56, 41, 0.24) 2px, transparent 2px);
+      background-size: 10px 10px;
+      padding: 10px;
     }
 
-    /* Pixel Stepped Trim Bar at Top of Main Layer */
-    .main-layer-trim {
-      height: 16px;
+    .cover-art-inner {
       width: 100%;
-      background-image:
-        linear-gradient(90deg, var(--purple) 0 32px, var(--pink) 32px 64px, var(--cream-dim) 64px 96px);
-      background-size: 96px 16px;
-      border-bottom: 3px solid var(--ink);
+      height: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--panel);
     }
 
-    .main-layer-hud {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 14px 24px 0;
+    .cover-art-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-cover:hover .cover-art-inner img {
+      transform: scale(1.03);
+    }
+
+    .comic-sticker {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 5px 11px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: var(--comic);
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      transform: rotate(4deg);
+    }
+
+    .cover-caption {
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
-      font-family: var(--px-hud);
-      font-size: .58rem;
-      color: var(--ink-muted);
     }
 
-    .main-layer-hud .hud-badge {
-      background: var(--ink);
-      color: var(--cream);
-      padding: 4px 10px;
-      display: inline-flex;
-      align-items: center;
+    .cover-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cover-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .cover-badges {
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
+      padding-top: 6px;
+      border-top: 1.5px dashed var(--ink-3);
     }
 
-    .main-layer-hud .hud-badge i {
-      width: 7px;
-      height: 7px;
-      background: var(--pink);
-      display: inline-block;
+    .c-badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
     }
 
-    /* Subtle floating pixel accents inside Main Layer */
-    .main-grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(26, 19, 51, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(26, 19, 51, 0.035) 1px, transparent 1px);
-      background-size: 40px 40px;
+    .c-badge.yellow {
+      background: var(--yellow);
+      color: var(--ink);
     }
 
-    /* ══ SECTIONS ══ */
+    .c-badge.blue {
+      background: var(--blue);
+      color: var(--panel);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 88px 16px 48px;
+      }
+
+      .hero-spread {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero-story {
+        padding: 22px 18px;
+      }
+
+      .cover-art-wrap {
+        aspect-ratio: 4 / 3.4;
+        min-height: 240px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-actions .btn-comic {
+        flex: 1 1 calc(50% - 6px);
+      }
+
+      .hero-metrics {
+        gap: 8px;
+      }
+
+      .stat-panel {
+        padding: 10px;
+      }
+
+      .metric-val {
+        font-size: 1.38rem;
+      }
+
+      .metric-label {
+        font-size: 0.65rem;
+      }
+    }
+
+    /* ══ COMIC CHAPTER SECTIONS ══ */
+    .main-wrap {
+      position: relative;
+    }
+
+    .comic-gutter {
+      width: 100%;
+      height: 18px;
+      border-top: var(--border-w) solid var(--ink);
+      border-bottom: var(--border-w) solid var(--ink);
+      background-color: var(--yellow);
+      background-image: radial-gradient(rgba(24, 24, 27, 0.2) 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+    }
+
     section,
-    .toolkit {
-      max-width: 1160px;
+    .toolkit-section {
+      max-width: 1140px;
       margin: 0 auto;
       padding: 76px 24px;
-      position: relative;
     }
 
     .sec-head {
       margin-bottom: 36px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .s-label {
+    .chapter-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       width: fit-content;
-      font-family: var(--px-hud);
-      font-size: .62rem;
-      color: var(--cream);
-      background: var(--purple);
+      padding: 5px 13px;
+      background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
-      padding: 4px 10px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
+      font-family: var(--comic);
+      font-size: 1.05rem;
+      letter-spacing: 0.07em;
+      color: var(--ink);
     }
 
-    .s-label.pink {
-      background: var(--pink);
-      color: var(--ink)
+    .chapter-tag.blue {
+      background: var(--blue);
+      color: var(--panel);
+    }
+
+    .chapter-tag.red {
+      background: var(--red);
+      color: var(--panel);
     }
 
     .s-title {
-      font-family: var(--px-head);
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      font-weight: 700;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1.15;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      max-width: 720px;
     }
 
-    .sec-divider {
-      max-width: 1160px;
+    .panel-divider {
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    .sec-divider-line {
-      height: 4px;
-      background: repeating-linear-gradient(90deg, var(--ink) 0 12px, transparent 12px 20px);
-      opacity: .22;
+    .panel-divider-bar {
+      height: 3px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 22px);
+      opacity: 0.25;
     }
 
-    @media(max-width:768px) {
-
+    @media (max-width: 768px) {
       section,
-      .toolkit {
-        padding: 52px 16px
+      .toolkit-section {
+        padding: 52px 16px;
       }
 
-      .main-layer-hud {
-        padding: 12px 16px 0
+      .panel-divider {
+        padding: 0 16px;
       }
 
       .sec-head {
-        margin-bottom: 26px
-      }
-
-      .sec-divider {
-        padding: 0 16px
+        margin-bottom: 26px;
       }
     }
 
-    /* ══ ABOUT ══ */
+    /* ══ 01 ABOUT ══ */
     .about-grid {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
-      gap: 36px;
+      gap: 28px;
       align-items: start;
     }
 
     .about-story {
-      padding: 24px;
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
+      padding: 26px;
+      box-shadow: 6px 6px 0 var(--blue);
     }
 
     .about-story p {
-      font-size: .86rem;
-      color: var(--ink-muted);
-      line-height: 1.75;
+      font-size: 0.94rem;
+      line-height: 1.76;
+      color: var(--ink-2);
       margin-bottom: 14px;
     }
 
     .about-story p:last-child {
-      margin-bottom: 0
+      margin-bottom: 0;
     }
 
     .about-story strong {
       color: var(--ink);
-      font-weight: 700
+      font-weight: 700;
     }
 
     .about-cards {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     .a-card {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--ink);
-      padding: 16px;
-      transition: transform .15s, box-shadow .15s;
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .a-card:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--purple);
+      box-shadow: 6px 6px 0 var(--red);
     }
 
     .a-card:nth-child(even):hover {
-      box-shadow: 6px 6px 0 var(--pink)
+      box-shadow: 6px 6px 0 var(--blue);
     }
 
     .a-icon {
       width: 36px;
       height: 36px;
       border: 2px solid var(--ink);
-      background: var(--purple-soft);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      background: var(--yellow);
+      color: var(--ink);
     }
 
-    .a-card:nth-child(even) .a-icon {
-      background: var(--pink-soft)
+    .a-card:nth-child(2n) .a-icon {
+      background: var(--blue);
+      color: var(--panel);
+    }
+
+    .a-card:nth-child(3n) .a-icon {
+      background: var(--red);
+      color: var(--panel);
     }
 
     .a-icon svg {
-      width: 20px;
-      height: 20px
+      width: 18px;
+      height: 18px;
     }
 
     .a-card h4 {
-      font-family: var(--px-head);
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 800;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .a-card p {
-      font-size: .74rem;
-      color: var(--ink-muted);
-      line-height: 1.5;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.55;
     }
 
-    @media(max-width:860px) {
+    @media (max-width: 860px) {
       .about-grid {
         grid-template-columns: 1fr;
-        gap: 24px
       }
     }
 
-    @media(max-width:500px) {
+    @media (max-width: 520px) {
       .about-story {
-        padding: 18px 16px
+        padding: 20px 18px;
       }
 
       .about-cards {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
       }
     }
 
-    /* ══ TOOLKIT INVENTORY ══ */
+    /* ══ 02 TOOLKIT ══ */
     .tk-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
       margin-bottom: 28px;
     }
 
     .tk-header .sec-head {
-      margin-bottom: 0
+      margin-bottom: 0;
     }
 
     .tk-filter {
@@ -1151,92 +890,102 @@
     }
 
     .tk-filter-btn {
-      padding: 7px 13px;
-      background: var(--paper);
+      padding: 8px 14px;
+      background: var(--panel);
       border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--ink);
-      font-family: var(--px-hud);
-      font-size: .58rem;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--ink);
-      text-transform: uppercase;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 38px;
       white-space: nowrap;
-      transition: transform .12s, background .15s, color .15s;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
     }
 
     .tk-filter-btn:hover {
-      background: var(--pink-soft)
+      background: var(--yellow);
     }
 
     .tk-filter-btn.active {
-      background: var(--purple);
-      color: var(--cream);
+      background: var(--blue);
+      color: var(--panel);
       transform: translate(1px, 1px);
-      box-shadow: 2px 2px 0 var(--ink);
+      box-shadow: 1px 1px 0 var(--ink);
     }
 
     .tk-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 12px;
     }
 
     .tk-card {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--ink);
-      padding: 16px 12px;
-      text-align: center;
-      transition: transform .15s, box-shadow .15s, background .15s;
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      padding: 15px 14px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
     }
 
     .tk-card:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--pink);
-      background: #fffafd;
+      box-shadow: 6px 6px 0 var(--yellow);
     }
 
-    .tk-sprite {
+    .tk-badge {
       width: 36px;
       height: 36px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--yellow);
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--cream);
-      border: 2px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .tk-sprite svg {
-      width: 22px;
-      height: 22px
+    .tk-card[data-cat="language"] .tk-badge {
+      background: var(--blue);
+      color: var(--panel);
+    }
+
+    .tk-card[data-cat="tools"] .tk-badge {
+      background: var(--red);
+      color: var(--panel);
+    }
+
+    .tk-card[data-cat="design"] .tk-badge {
+      background: var(--paper);
+      color: var(--ink);
     }
 
     .tk-name {
-      font-family: var(--px-head);
-      font-size: .92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.25;
     }
 
     .tk-cat {
-      font-family: var(--px-hud);
-      font-size: .5rem;
-      color: var(--purple);
-      text-transform: uppercase;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--ink-3);
+      margin-top: 2px;
     }
 
-    @media(max-width:768px) {
+    @media (max-width: 768px) {
       .tk-header {
         flex-direction: column;
-        align-items: flex-start
+        align-items: flex-start;
       }
 
       .tk-filter {
@@ -1249,132 +998,102 @@
       }
 
       .tk-filter::-webkit-scrollbar {
-        display: none
+        display: none;
       }
 
       .tk-grid {
-        grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-        gap: 10px
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .tk-card {
+        padding: 12px 10px;
       }
     }
 
-    @media(max-width:440px) {
-      .tk-grid {
-        grid-template-columns: repeat(2, 1fr)
-      }
-    }
-
-    /* ══ EXPERIENCE TIMELINE ══ */
-    .exp-timeline {
-      position: relative;
-      padding-left: 34px;
-    }
-
-    .exp-timeline::before {
-      content: '';
-      position: absolute;
-      left: 8px;
-      top: 10px;
-      bottom: 10px;
-      width: 4px;
-      background: repeating-linear-gradient(180deg, var(--purple) 0 10px, var(--pink) 10px 20px);
-      border: 1px solid var(--ink);
-    }
-
-    .exp-item {
-      position: relative;
-      margin-bottom: 28px;
-      transition: transform .15s;
-    }
-
-    .exp-item:last-child {
-      margin-bottom: 0
-    }
-
-    .exp-item::before {
-      content: '';
-      position: absolute;
-      left: -33px;
-      top: 14px;
-      width: 14px;
-      height: 14px;
-      background: var(--pink);
-      border: 3px solid var(--ink);
-      z-index: 2;
-      transition: background .15s, transform .15s;
-    }
-
-    .exp-item:hover::before {
-      background: var(--purple);
-      transform: scale(1.15)
-    }
-
-    .exp-card {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 20px 22px;
-      transition: transform .15s, box-shadow .15s;
-    }
-
-    .exp-item:hover .exp-card {
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--purple);
-    }
-
-    .exp-top {
+    /* ══ 03 EXPERIENCE (COMIC STORY PANELS) ══ */
+    .exp-stack {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .exp-panel {
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .exp-panel:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--blue);
+    }
+
+    .exp-panel:nth-child(even):hover {
+      box-shadow: 8px 8px 0 var(--red);
+    }
+
+    .exp-side {
+      background: var(--yellow-soft);
+      border-right: var(--border-w) solid var(--ink);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+    }
+
+    .exp-panel:nth-child(even) .exp-side {
+      background: var(--blue-soft);
     }
 
     .exp-date {
-      font-family: var(--px-hud);
-      font-size: .58rem;
-      color: var(--purple);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .exp-type {
-      font-family: var(--px-hud);
-      font-size: .52rem;
-      padding: 3px 8px;
-      background: var(--cream-dim);
-      border: 2px solid var(--ink);
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 9px;
+      background: var(--panel);
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
       color: var(--ink);
+    }
+
+    .exp-content {
+      padding: 22px 24px;
     }
 
     .exp-role {
-      font-family: var(--px-head);
-      font-size: 1.18rem;
-      font-weight: 700;
+      font-size: 1.08rem;
+      font-weight: 800;
       color: var(--ink);
       margin-bottom: 4px;
-      line-height: 1.25;
     }
 
     .exp-org {
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--red);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .exp-org svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0
     }
 
     .exp-desc {
-      font-size: .8rem;
-      color: var(--ink-muted);
-      line-height: 1.65;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.68;
     }
 
     .exp-tags {
@@ -1385,231 +1104,284 @@
     }
 
     .exp-tags span {
-      padding: 3px 8px;
-      background: var(--cream);
-      border: 2px solid var(--ink);
-      font-family: var(--px-hud);
-      font-size: .5rem;
+      padding: 3px 9px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
       color: var(--ink);
     }
 
-    @media(max-width:600px) {
-      .exp-timeline {
-        padding-left: 24px
+    @media (max-width: 768px) {
+      .exp-panel {
+        grid-template-columns: 1fr;
       }
 
-      .exp-timeline::before {
-        left: 5px
+      .exp-side {
+        border-right: 0;
+        border-bottom: var(--border-w) solid var(--ink);
+        padding: 12px 16px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
       }
 
-      .exp-item::before {
-        left: -25px;
-        width: 12px;
-        height: 12px
-      }
-
-      .exp-card {
-        padding: 16px 14px
-      }
-
-      .exp-role {
-        font-size: 1.05rem
-      }
-
-      .exp-desc {
-        font-size: .76rem
+      .exp-content {
+        padding: 18px 16px;
       }
     }
 
-    /* ══ CREDENTIALS ══ */
+    /* ══ 04 CREDENTIALS ══ */
     .honors-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 18px;
+      margin-bottom: 22px;
     }
 
     .honor-card {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--purple);
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 6px 6px 0 var(--yellow);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform .15s, box-shadow .15s;
+      transition: transform 0.16s ease;
     }
 
     .honor-card:nth-child(2) {
-      box-shadow: 5px 5px 0 var(--pink)
+      box-shadow: 6px 6px 0 var(--red);
     }
 
     .honor-card:hover {
-      transform: translate(-2px, -2px)
+      transform: translate(-2px, -2px);
+    }
+
+    .honor-bar {
+      padding: 8px 16px;
+      border-bottom: var(--border-w) solid var(--ink);
+      background: var(--yellow);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .honor-card:nth-child(2) .honor-bar {
+      background: var(--blue);
+      color: var(--panel);
     }
 
     .honor-body {
-      padding: 20px
+      padding: 20px 22px;
     }
 
     .honor-title {
-      font-family: var(--px-head);
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.06rem;
+      font-weight: 800;
       color: var(--ink);
       margin-bottom: 4px;
-      line-height: 1.25;
     }
 
     .honor-org {
-      font-size: .76rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--purple);
-      margin-bottom: 8px;
+      color: var(--blue);
+      margin-bottom: 10px;
     }
 
     .honor-card:nth-child(2) .honor-org {
-      color: #c21f7b
+      color: var(--red);
     }
 
     .honor-desc {
-      font-size: .78rem;
-      color: var(--ink-muted);
-      line-height: 1.6
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      line-height: 1.62;
     }
 
     .cert-ledger {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
       overflow: hidden;
+    }
+
+    .cert-head {
+      padding: 12px 20px;
+      background: var(--ink);
+      color: var(--yellow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .cert-row {
       display: grid;
-      grid-template-columns: 105px 1.4fr 1fr auto;
+      grid-template-columns: 100px 1.4fr 1fr auto;
       gap: 14px;
       align-items: center;
       padding: 16px 20px;
-      border-bottom: 2px solid var(--cream-dim);
-      transition: background .15s;
+      border-bottom: 1.5px solid var(--gutter);
+      transition: background 0.15s ease;
     }
 
     .cert-row:last-child {
-      border-bottom: 0
+      border-bottom: 0;
     }
 
     .cert-row:hover {
-      background: var(--cream)
+      background: var(--yellow-soft);
     }
 
     .cert-date {
-      font-family: var(--px-hud);
-      font-size: .58rem;
-      color: var(--purple);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue);
     }
 
     .cert-name {
-      font-family: var(--px-head);
-      font-size: .98rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.25;
     }
 
     .cert-meta {
-      font-size: .68rem;
-      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
       margin-top: 2px;
     }
 
     .cert-issuer {
-      font-size: .76rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--ink)
+      color: var(--ink-2);
     }
 
     .cert-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      justify-content: flex-end
+      justify-content: flex-end;
     }
 
     .cert-tags span {
-      padding: 3px 8px;
-      background: var(--pink-soft);
-      border: 2px solid var(--ink);
-      font-family: var(--px-hud);
-      font-size: .5rem;
+      padding: 3px 9px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 600;
       color: var(--ink);
     }
 
-    @media(max-width:860px) {
+    @media (max-width: 860px) {
       .cert-row {
         grid-template-columns: 1fr;
         gap: 6px;
-        padding: 14px 16px
+        padding: 14px 16px;
       }
 
       .cert-tags {
         justify-content: flex-start;
-        margin-top: 4px
+        margin-top: 4px;
       }
     }
 
-    @media(max-width:640px) {
+    @media (max-width: 640px) {
       .honors-grid {
         grid-template-columns: 1fr;
-        gap: 14px
       }
 
       .honor-body {
-        padding: 16px
+        padding: 18px 16px;
+      }
+
+      .cert-head {
+        padding: 10px 16px;
       }
     }
 
-    /* ══ PROJECTS ══ */
+    /* ══ 05 PROJECTS ══ */
     .proj-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 20px;
     }
 
     .proj-card {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform .15s, box-shadow .15s;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .proj-card:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 8px 8px 0 var(--purple);
+      box-shadow: 8px 8px 0 var(--red);
+    }
+
+    .proj-card:nth-child(2):hover {
+      box-shadow: 8px 8px 0 var(--blue);
+    }
+
+    .proj-bar {
+      padding: 8px 14px;
+      background: var(--red);
+      color: var(--panel);
+      border-bottom: var(--border-w) solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .proj-card:nth-child(2) .proj-bar {
+      background: var(--blue);
     }
 
     .proj-thumb {
       width: 100%;
-      height: 215px;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
-      border-bottom: 3px solid var(--ink);
-      background: var(--cream-dim);
-      position: relative;
+      border-bottom: var(--border-w) solid var(--ink);
+      background: var(--gutter);
     }
 
     .proj-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .3s steps(6);
+      transition: transform 0.4s ease;
     }
 
     .proj-card:hover .proj-thumb img {
-      transform: scale(1.04)
+      transform: scale(1.04);
     }
 
     .proj-body {
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -1618,28 +1390,29 @@
     .proj-tag {
       display: inline-block;
       width: fit-content;
-      padding: 3px 8px;
-      background: var(--pink-soft);
-      border: 2px solid var(--ink);
-      font-family: var(--px-hud);
-      font-size: .52rem;
+      padding: 3px 9px;
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
       color: var(--ink);
       margin-bottom: 10px;
     }
 
     .proj-name {
-      font-family: var(--px-head);
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
       color: var(--ink);
-      margin-bottom: 6px;
-      line-height: 1.2;
+      margin-bottom: 8px;
+      line-height: 1.25;
     }
 
     .proj-desc {
-      font-size: .78rem;
-      color: var(--ink-muted);
-      line-height: 1.6;
+      font-size: 0.87rem;
+      color: var(--ink-2);
+      line-height: 1.64;
       margin-bottom: 16px;
       flex: 1;
     }
@@ -1648,15 +1421,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px
+      margin-bottom: 18px;
     }
 
     .proj-techs span {
-      padding: 3px 8px;
-      background: var(--cream);
-      border: 2px solid var(--ink);
-      font-family: var(--px-hud);
-      font-size: .5rem;
+      padding: 3px 9px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
       color: var(--ink);
     }
 
@@ -1664,55 +1439,57 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--px-hud);
-      font-size: .64rem;
-      color: var(--purple);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--blue);
       width: fit-content;
       min-height: 36px;
-      transition: transform .15s, color .15s;
+      transition: gap 0.16s ease, color 0.16s ease;
     }
 
     .proj-link:hover {
-      color: var(--pink);
-      transform: translateX(3px)
+      gap: 10px;
+      color: var(--red);
     }
 
     .proj-link svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .proj-archive {
-      grid-column: 1/-1;
-      background: var(--paper);
-      border: 3px dashed var(--ink);
-      box-shadow: 5px 5px 0 var(--pink);
+      grid-column: 1 / -1;
+      background: var(--panel);
+      border: var(--border-w) dashed var(--ink);
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 var(--yellow);
+      padding: 22px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 22px 26px;
-      transition: transform .15s, box-shadow .15s;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .proj-archive:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--purple);
+      box-shadow: 7px 7px 0 var(--blue);
     }
 
     .proj-archive-info {
       display: flex;
       align-items: center;
-      gap: 16px
+      gap: 16px;
     }
 
     .proj-archive-ico {
       width: 44px;
       height: 44px;
-      background: var(--purple);
-      color: var(--cream);
+      background: var(--yellow);
       border: 2px solid var(--ink);
+      border-radius: 8px;
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1720,35 +1497,30 @@
     }
 
     .proj-archive-ico svg {
-      width: 24px;
-      height: 24px
+      width: 22px;
+      height: 22px;
     }
 
     .proj-archive h4 {
-      font-family: var(--px-head);
-      font-size: 1.1rem;
+      font-size: 1rem;
+      font-weight: 800;
       color: var(--ink);
       margin-bottom: 3px;
     }
 
     .proj-archive p {
-      font-size: .78rem;
-      color: var(--ink-muted);
-      line-height: 1.5
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      line-height: 1.5;
     }
 
-    @media(max-width:680px) {
+    @media (max-width: 720px) {
       .proj-grid {
         grid-template-columns: 1fr;
-        gap: 14px
-      }
-
-      .proj-thumb {
-        height: 185px
       }
 
       .proj-body {
-        padding: 16px
+        padding: 18px 16px;
       }
 
       .proj-archive {
@@ -1756,15 +1528,15 @@
         flex-direction: column;
         align-items: flex-start;
         padding: 18px 16px;
-        gap: 12px;
+        gap: 14px;
       }
 
       .proj-archive-info {
-        align-items: flex-start
+        align-items: flex-start;
       }
     }
 
-    /* ══ CONTACT ══ */
+    /* ══ 06 CONTACT ══ */
     .contact-layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1773,63 +1545,67 @@
     }
 
     .c-heading {
-      font-family: var(--px-head);
-      font-size: clamp(1.8rem, 3.8vw, 2.75rem);
-      font-weight: 700;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1.1;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       margin-bottom: 12px;
     }
 
     .c-heading span {
-      color: var(--pink)
+      color: var(--red);
     }
 
     .c-sub {
-      font-size: .84rem;
-      color: var(--ink-muted);
-      line-height: 1.65;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      line-height: 1.7;
       margin-bottom: 24px;
-      max-width: 440px
+      max-width: 430px;
     }
 
     .c-links {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink);
+      background: var(--panel);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
     }
 
     .c-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
-      border-bottom: 2px solid var(--cream-dim);
+      padding: 15px 18px;
+      border-bottom: 1.5px solid var(--gutter);
       gap: 12px;
-      min-height: 48px;
-      transition: background .15s, padding-left .15s;
+      min-height: 52px;
+      transition: background 0.15s ease, padding-left 0.15s ease;
     }
 
     .c-link:last-child {
-      border-bottom: 0
+      border-bottom: 0;
     }
 
     .c-link:hover {
-      background: var(--purple-soft);
-      padding-left: 24px
+      background: var(--yellow-soft);
+      padding-left: 24px;
     }
 
     .c-platform {
-      font-family: var(--px-hud);
-      font-size: .58rem;
-      color: var(--purple);
-      width: 84px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--blue);
+      width: 92px;
       flex-shrink: 0;
     }
 
     .c-val {
-      font-size: .8rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--ink);
       flex: 1;
       word-break: break-word;
@@ -1838,31 +1614,48 @@
     .c-arrow {
       color: var(--ink);
       flex-shrink: 0;
-      transition: transform .15s, color .15s
+      transition: transform 0.15s ease, color 0.15s ease;
     }
 
     .c-link:hover .c-arrow {
-      color: var(--pink);
-      transform: translate(2px, -2px)
+      color: var(--red);
+      transform: translate(2px, -2px);
     }
 
     .c-arrow svg {
-      width: 14px;
-      height: 14px
+      width: 15px;
+      height: 15px;
+    }
+
+    .c-form-card {
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--red);
+    }
+
+    .c-form-bar {
+      padding: 10px 18px;
+      background: var(--yellow);
+      border-bottom: var(--border-w) solid var(--ink);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     .c-form-body {
-      padding: 22px
+      padding: 24px;
     }
 
     .fg {
-      margin-bottom: 14px
+      margin-bottom: 15px;
     }
 
     .fg label {
       display: block;
-      font-family: var(--px-hud);
-      font-size: .55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--ink);
       margin-bottom: 6px;
     }
@@ -1870,195 +1663,181 @@
     .fg input,
     .fg textarea {
       width: 100%;
-      padding: 11px 12px;
-      background: var(--cream);
+      padding: 11px 13px;
+      background: var(--paper);
       border: 2px solid var(--ink);
+      border-radius: 8px;
       color: var(--ink);
-      font-family: var(--mono);
-      font-size: 16px;
-      /* prevents mobile zoom */
-      outline: 0;
-      transition: border-color .15s, box-shadow .15s, background .15s;
+      font-family: var(--sans);
+      font-size: 16px; /* Prevents mobile iOS zoom */
+      outline: none;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .fg input:focus,
     .fg textarea:focus {
-      background: var(--paper);
-      border-color: var(--purple);
-      box-shadow: 3px 3px 0 var(--pink);
+      background: var(--panel);
+      box-shadow: 3px 3px 0 var(--blue);
     }
 
     .fg textarea {
       resize: vertical;
-      min-height: 92px
+      min-height: 96px;
     }
 
     .c-submit {
-      width: 100%
+      width: 100%;
     }
 
-    @media(max-width:768px) {
+    .form-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--yellow-soft);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
       .contact-layout {
         grid-template-columns: 1fr;
-        gap: 28px
+        gap: 32px;
       }
 
       .c-form-body {
-        padding: 18px 16px
+        padding: 18px 16px;
       }
 
       .c-link {
-        padding: 13px 14px
+        padding: 13px 14px;
       }
 
       .c-platform {
-        width: 74px;
-        font-size: .54rem
+        width: 82px;
       }
     }
 
     /* ══ FOOTER ══ */
     footer {
       background: var(--ink);
-      color: var(--cream);
-      border-top: 4px solid var(--purple);
-      padding: 28px 24px;
-      position: relative;
-      z-index: 10;
+      color: var(--paper);
+      border-top: 4px solid var(--yellow);
+      padding: 30px 24px;
     }
 
     footer .f-inner {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
     }
 
     footer p {
-      font-family: var(--px-hud);
-      font-size: .6rem;
-      color: var(--cream)
-    }
-
-    footer p span {
-      color: var(--pink)
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--paper);
     }
 
     .f-links {
       display: flex;
       gap: 18px;
-      flex-wrap: wrap
+      flex-wrap: wrap;
     }
 
     .f-links a {
-      font-family: var(--px-hud);
-      font-size: .58rem;
-      color: var(--cream-dim);
-      padding: 4px 0;
-      transition: color .15s;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gutter);
+      transition: color 0.15s ease;
     }
 
     .f-links a:hover {
-      color: var(--pink)
+      color: var(--yellow);
     }
 
-    @media(max-width:560px) {
+    @media (max-width: 560px) {
       footer {
-        padding: 24px 16px
+        padding: 24px 16px;
       }
 
       footer .f-inner {
         flex-direction: column;
         text-align: center;
-        justify-content: center
+        justify-content: center;
       }
 
       .f-links {
         justify-content: center;
-        gap: 14px
+        gap: 14px;
       }
     }
 
-    /* ══ REVEAL ANIMATION ══ */
+    /* ══ REVEAL ══ */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .5s ease, transform .5s ease
+      transform: translateY(16px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.vis {
       opacity: 1;
-      transform: translateY(0)
+      transform: translateY(0);
     }
 
-    .stg>.reveal:nth-child(2) {
-      transition-delay: .05s
-    }
+    .stg > .reveal:nth-child(2) { transition-delay: 0.04s; }
+    .stg > .reveal:nth-child(3) { transition-delay: 0.08s; }
+    .stg > .reveal:nth-child(4) { transition-delay: 0.12s; }
+    .stg > .reveal:nth-child(5) { transition-delay: 0.16s; }
+    .stg > .reveal:nth-child(6) { transition-delay: 0.20s; }
 
-    .stg>.reveal:nth-child(3) {
-      transition-delay: .10s
-    }
-
-    .stg>.reveal:nth-child(4) {
-      transition-delay: .15s
-    }
-
-    .stg>.reveal:nth-child(5) {
-      transition-delay: .20s
-    }
-
-    .stg>.reveal:nth-child(6) {
-      transition-delay: .25s
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-
-      *,
-      *::before,
-      *::after {
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
         animation: none !important;
-        transition: none !important
+        transition: none !important;
       }
 
       .reveal {
         opacity: 1;
-        transform: none
+        transform: none;
       }
     }
 
     /* Scrollbar */
     ::-webkit-scrollbar {
-      width: 8px
+      width: 8px;
     }
 
     ::-webkit-scrollbar-track {
-      background: var(--cream-dim)
+      background: var(--gutter);
     }
 
     ::-webkit-scrollbar-thumb {
-      background: var(--purple);
-      border: 2px solid var(--ink)
+      background: var(--blue);
+      border: 2px solid var(--ink);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--pink)
+      background: var(--red);
     }
   </style>
 </head>
-
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- ═══ NAVBAR ═══ -->
   <nav id="nav">
     <div class="wrap">
-      <a href="#" class="n-brand">
-        <span class="px-led"></span>
-        fikry<span>.</span>ef
-      </a>
+      <a href="#" class="n-brand">fikry<span>.</span>ef</a>
       <ul class="n-links" id="navLinks">
         <li><a href="#about" onclick="closeNav()">About</a></li>
         <li><a href="#experience" onclick="closeNav()">Experience</a></li>
@@ -2072,270 +1851,110 @@
     </div>
   </nav>
 
-  <!-- ═══ HERO PARALLAX STAGE ═══ -->
-  <header class="hero-stage" id="hero">
-    <div class="parallax-sky" aria-hidden="true">
+  <!-- ═══ HERO COMIC COVER SPREAD ═══ -->
+  <header class="hero" id="hero">
+    <div class="hero-spread">
 
-      <!-- Layer 1: Pixel Sun & Twinkling Stars (Deepest / Slowest screen motion) -->
-      <div class="px-layer px-layer-stars" data-parallax="0.75">
-        <!-- Pixel Sun SVG -->
-        <svg class="px-sun" viewBox="0 0 16 16">
-          <rect x="5" y="1" width="6" height="14" fill="#ff4fb2" />
-          <rect x="3" y="2" width="10" height="12" fill="#ff4fb2" />
-          <rect x="2" y="3" width="12" height="10" fill="#ff4fb2" />
-          <rect x="1" y="5" width="14" height="6" fill="#ff4fb2" />
-          <rect x="6" y="3" width="4" height="10" fill="#f7f4ef" opacity="0.28" />
-          <rect x="4" y="5" width="8" height="6" fill="#f7f4ef" opacity="0.28" />
-          <rect x="5" y="5" width="3" height="3" fill="#f7f4ef" opacity="0.5" />
-        </svg>
+      <!-- Left Narrative Panel -->
+      <div class="comic-panel hero-story reveal">
+        <div>
+          <div class="issue-strip">
+            <span class="caption-box"><span class="caption-dot"></span> ISSUE #05 · INFORMATICS · UNRI</span>
+            <span class="speech-bubble">Terbuka untuk magang &amp; kolaborasi!</span>
+          </div>
+          <h1 class="hero-title">Halo, saya <em>Fikry</em>.<br>Informatics Student &amp; Software Developer.</h1>
+          <p class="hero-lead">Mahasiswa Teknik Informatika Universitas Riau (<strong>Semester 5</strong>) &amp; <strong>Penerima Beasiswa Bank Indonesia (GenBI)</strong>. Berfokus pada pengembangan web, pemrograman <strong>Java OOP</strong>, pemodelan <strong>Python</strong>, desain database, serta kepemimpinan komunitas teknologi.</p>
+        </div>
 
-        <!-- Twinkling Pixel Stars -->
-        <svg class="px-star" style="top:14%;left:8%" viewBox="0 0 7 7">
-          <rect x="3" y="0" width="1" height="7" fill="#6a3df5" />
-          <rect x="0" y="3" width="7" height="1" fill="#6a3df5" />
-          <rect x="3" y="3" width="1" height="1" fill="#ff4fb2" />
-        </svg>
-        <svg class="px-star" style="top:24%;left:32%" viewBox="0 0 7 7">
-          <rect x="3" y="1" width="1" height="5" fill="#ff4fb2" />
-          <rect x="1" y="3" width="5" height="1" fill="#ff4fb2" />
-        </svg>
-        <svg class="px-star" style="top:16%;left:62%" viewBox="0 0 7 7">
-          <rect x="3" y="0" width="1" height="7" fill="#6a3df5" />
-          <rect x="0" y="3" width="7" height="1" fill="#6a3df5" />
-        </svg>
-        <svg class="px-star" style="top:42%;left:88%" viewBox="0 0 7 7">
-          <rect x="3" y="1" width="1" height="5" fill="#ff4fb2" />
-          <rect x="1" y="3" width="5" height="1" fill="#ff4fb2" />
-        </svg>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-comic btn-red">Lihat Projek</a>
+          <a href="#contact" class="btn-comic btn-yellow">Hubungi Saya</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="stat-panel">
+            <div class="metric-val" data-count="5" data-suffix="th">5<span>th</span></div>
+            <div class="metric-label">Semester TI UNRI</div>
+          </div>
+          <div class="stat-panel">
+            <div class="metric-val" data-count="5" data-suffix="+">5<span>+</span></div>
+            <div class="metric-label">Sertifikasi Terverifikasi</div>
+          </div>
+          <div class="stat-panel">
+            <div class="metric-val" data-count="300" data-suffix="+">300<span>+</span></div>
+            <div class="metric-label">Peserta Seminar Dipimpin</div>
+          </div>
+        </div>
       </div>
 
-      <!-- Layer 2: Drifting Pixel Clouds -->
-      <div class="px-layer px-layer-clouds" data-parallax="0.58">
-        <svg class="px-cloud" style="top:6%;left:14%;width:128px;animation-duration:6s" viewBox="0 0 16 8">
-          <rect x="4" y="1" width="6" height="2" fill="#ffffff" />
-          <rect x="2" y="2" width="11" height="3" fill="#ffffff" />
-          <rect x="1" y="4" width="14" height="2" fill="#ffffff" />
-          <rect x="2" y="6" width="12" height="1" fill="#dfd5ff" />
-        </svg>
-        <svg class="px-cloud" style="top:34%;right:22%;width:110px;animation-duration:8s" viewBox="0 0 16 8">
-          <rect x="5" y="1" width="5" height="2" fill="#ffffff" />
-          <rect x="3" y="2" width="10" height="3" fill="#ffffff" />
-          <rect x="1" y="4" width="14" height="2" fill="#ffffff" />
-          <rect x="2" y="6" width="12" height="1" fill="#ffd2eb" />
-        </svg>
-        <svg class="px-cloud" style="top:54%;left:4%;width:92px;animation-duration:7s" viewBox="0 0 16 8">
-          <rect x="4" y="2" width="7" height="2" fill="#ffffff" />
-          <rect x="2" y="3" width="12" height="3" fill="#ffffff" />
-          <rect x="3" y="6" width="10" height="1" fill="#dfd5ff" />
-        </svg>
+      <!-- Right Spotlight Cover Panel -->
+      <div class="comic-panel hero-cover reveal">
+        <div class="cover-art-wrap">
+          <div class="cover-art-inner">
+            <img src="profile.jpg" alt="Muhammad Fikry Efendi" loading="eager">
+          </div>
+          <span class="comic-sticker">VOL. '24</span>
+        </div>
+        <div class="cover-caption">
+          <div class="cover-name">Muhammad Fikry Efendi</div>
+          <div class="cover-sub">Universitas Riau · Teknik Informatika · Pekanbaru</div>
+          <div class="cover-badges">
+            <span class="c-badge yellow">GenBI Awardee 2026</span>
+            <span class="c-badge blue">OOP Lab Assistant</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Layer 3: Distant Stepped Pixel Skyline -->
-      <div class="px-layer px-layer-far" data-parallax="0.35">
-        <svg viewBox="0 0 160 40" preserveAspectRatio="none">
-          <path
-            d="M0,40 L0,22 L12,22 L12,14 L22,14 L22,20 L34,20 L34,8 L46,8 L46,18 L60,18 L60,26 L74,26 L74,10 L86,10 L86,4 L94,4 L94,16 L108,16 L108,24 L122,24 L122,12 L136,12 L136,20 L148,20 L148,14 L160,14 L160,40 Z"
-            fill="#cab8ff" />
-          <!-- Tiny pixel windows on skyline -->
-          <rect x="37" y="11" width="2" height="2" fill="#f7f4ef" />
-          <rect x="41" y="11" width="2" height="2" fill="#ff4fb2" />
-          <rect x="88" y="8" width="2" height="2" fill="#f7f4ef" />
-          <rect x="88" y="13" width="2" height="2" fill="#ff4fb2" />
-          <rect x="126" y="16" width="2" height="2" fill="#f7f4ef" />
-          <rect x="130" y="16" width="2" height="2" fill="#ff4fb2" />
-        </svg>
-      </div>
-
-      <!-- Layer 4: Near Pixel Horizon Hills & Blocks (Closest background layer) -->
-      <div class="px-layer px-layer-near" data-parallax="0.18">
-        <svg viewBox="0 0 160 28" preserveAspectRatio="none">
-          <path
-            d="M0,28 L0,16 L8,16 L8,12 L18,12 L18,18 L30,18 L30,14 L42,14 L42,10 L56,10 L56,18 L70,18 L70,14 L84,14 L84,20 L100,20 L100,10 L114,10 L114,16 L128,16 L128,12 L144,12 L144,18 L160,18 L160,28 Z"
-            fill="#6a3df5" />
-          <!-- Top highlight strip in pink -->
-          <rect x="8" y="12" width="10" height="2" fill="#ff4fb2" />
-          <rect x="42" y="10" width="14" height="2" fill="#ff4fb2" />
-          <rect x="100" y="10" width="14" height="2" fill="#ff4fb2" />
-          <rect x="128" y="12" width="16" height="2" fill="#ff4fb2" />
-        </svg>
-      </div>
-
-    </div>
-
-    <!-- Hero Foreground Bento Composition -->
-    <div class="hero-inner">
-      <div class="bento stg">
-
-        <!-- Main Intro Pixel Window -->
-        <div class="px-win bc-main reveal">
-          <div class="px-bar">
-            <span>PROFILE_V5.EXE</span>
-            <div class="px-dots"><span></span><span class="d-pink"></span><span></span></div>
-          </div>
-          <div class="bc-main-body">
-            <div class="hero-tag"><i></i> AVAILABLE FOR PROJECTS &amp; COLLAB</div>
-            <h1>Halo, saya <em>Fikry</em>.<br>Informatics Student &amp; Developer.</h1>
-            <p>Mahasiswa Teknik Informatika Universitas Riau (<strong>Semester 5</strong>) &amp; <strong>Bank Indonesia
-                Scholarship Awardee</strong>. Berpengalaman di pengembangan web, <strong>Java OOP</strong>,
-              <strong>Python</strong>, desain database, dan kepemimpinan komunitas teknologi.
-            </p>
-            <div class="hero-btns">
-              <a href="#projects" class="btn-px btn-px-purple">▶ Lihat Projek</a>
-              <a href="#contact" class="btn-px btn-px-pink">✉ Kontak</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Character Avatar Pixel Window -->
-        <div class="px-win bc-photo reveal">
-          <div class="px-bar pink">
-            <span>PLAYER_01.JPG</span>
-            <div class="px-dots"><span class="d-purple"></span><span></span></div>
-          </div>
-          <div class="bc-photo-frame">
-            <div class="bc-photo-wrap">
-              <img src="profile.jpg" alt="Muhammad Fikry Efendi" loading="eager">
-            </div>
-            <div class="xp-bar-wrap">
-              <span>SMT.05</span>
-              <div class="xp-track">
-                <div class="xp-fill"></div>
-              </div>
-              <span>UNRI</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Status Window -->
-        <div class="px-win bc-status reveal">
-          <div class="px-bar cream">
-            <span>STATUS.LOG</span>
-            <div class="px-dots"><span class="d-pink"></span></div>
-          </div>
-          <div class="bc-status-body">
-            <div class="st-row">
-              <svg viewBox="0 0 16 16">
-                <rect x="5" y="1" width="6" height="2" fill="#6a3df5" />
-                <rect x="4" y="3" width="8" height="4" fill="#6a3df5" />
-                <rect x="6" y="4" width="4" height="2" fill="#f7f4ef" />
-                <rect x="5" y="7" width="6" height="3" fill="#6a3df5" />
-                <rect x="6" y="10" width="4" height="3" fill="#6a3df5" />
-                <rect x="7" y="13" width="2" height="2" fill="#ff4fb2" />
-              </svg>
-              Pekanbaru, Riau
-            </div>
-            <div class="st-sub">Universitas Riau · Teknik Informatika '24</div>
-            <div class="st-award">★ GenBI Riau Awardee 2026</div>
-            <div class="st-avail"><i></i> OOP Lab Assistant · Open to collab</div>
-          </div>
-        </div>
-
-        <!-- 3 Pixel Stat Blocks -->
-        <div class="px-box bc-stat bc-stat1 reveal">
-          <div class="stat-num" data-count="5" data-suffix="th">5th</div>
-          <div class="stat-label">Semester<br>TI UNRI</div>
-        </div>
-
-        <div class="px-box bc-stat bc-stat2 reveal">
-          <div class="stat-num" data-count="5" data-suffix="+">5+</div>
-          <div class="stat-label">Verified<br>Certifications</div>
-        </div>
-
-        <div class="px-box bc-stat bc-stat3 reveal">
-          <div class="stat-num" data-count="300" data-suffix="+">300+</div>
-          <div class="stat-label">Seminar<br>Audience Led</div>
-        </div>
-
-      </div>
     </div>
   </header>
 
-  <!-- ═══ FOREGROUND MAIN LAYER (SCROLLS OVER PARALLAX STAGE) ═══ -->
-  <main class="main-layer main-grid-bg">
-    <div class="main-layer-trim" aria-hidden="true"></div>
-    <div class="main-layer-hud">
-      <span class="hud-badge"><i></i> MAIN_LAYER // PORTFOLIO_WORKSPACE</span>
-      <span>SCROLL DOWN TO EXPLORE ▼</span>
-    </div>
+  <div class="comic-gutter" aria-hidden="true"></div>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main class="main-wrap">
 
     <!-- ═══ 01 ABOUT ═══ -->
     <section id="about">
       <div class="sec-head reveal">
-        <span class="s-label">01 // About</span>
-        <h2 class="s-title">Menggabungkan rekayasa perangkat lunak &amp; kepemimpinan</h2>
+        <span class="chapter-tag">CHAPTER 01 // ABOUT</span>
+        <h2 class="s-title">Menggabungkan rekayasa perangkat lunak dan kepemimpinan yang terstruktur.</h2>
       </div>
 
       <div class="about-grid">
-        <div class="about-story reveal">
-          <p>Saya <strong>Muhammad Fikry Efendi</strong>, mahasiswa <strong>Teknik Informatika Semester 5</strong> di
-            Universitas Riau sekaligus <strong>Penerima Beasiswa Bank Indonesia (GenBI) 2026</strong>. Saya antusias
-            membangun solusi digital yang fungsional, terstruktur, dan berdampak langsung bagi pengguna.</p>
-          <p>Secara teknis, keahlian saya mencakup pengembangan web (<strong>HTML, CSS, JavaScript, Tailwind
-              CSS</strong>), pemrograman berorientasi objek dengan <strong>Java</strong> — di mana saya dipercaya
-            sebagai <strong>Asisten Praktikum PBO</strong> — serta penggunaan <strong>Python</strong> dalam membangun
-            model dan pemrosesan data, didukung sertifikasi <strong>Oracle Database &amp; SQL</strong> serta fondasi
-            praktik jaringan komputer (<strong>BNSP</strong>) dan IT hardware support.</p>
-          <p>Di luar baris kode, saya mengasah kemampuan komunikasi publik dan manajemen acara melalui <strong>GenBI
-              Riau</strong>, termasuk memimpin langsung kolaborasi literasi keuangan bersama <strong>Bank Indonesia
-              &amp; OJK</strong> untuk lebih dari 300 mahasiswa.</p>
+        <div class="comic-panel about-story reveal">
+          <p>Saya <strong>Muhammad Fikry Efendi</strong>, mahasiswa <strong>Teknik Informatika Semester 5</strong> di Universitas Riau sekaligus <strong>Penerima Beasiswa Bank Indonesia (GenBI) 2026</strong>. Saya antusias membangun solusi digital yang fungsional, rapi, dan berdampak nyata bagi pengguna.</p>
+          <p>Secara teknis, keahlian saya mencakup pengembangan web (<strong>HTML, CSS, JavaScript, Tailwind CSS</strong>), pemrograman berorientasi objek dengan <strong>Java</strong> — di mana saya dipercaya sebagai <strong>Asisten Praktikum PBO</strong> — serta penggunaan <strong>Python</strong> dalam membangun model dan pemrosesan data, didukung sertifikasi <strong>Oracle Database &amp; SQL</strong> serta fondasi praktik jaringan komputer (<strong>BNSP</strong>) dan IT hardware support.</p>
+          <p>Di luar pemrograman, saya mengasah kemampuan komunikasi publik dan manajemen acara melalui <strong>GenBI Riau</strong>, termasuk memimpin langsung kolaborasi literasi keuangan bersama <strong>Bank Indonesia &amp; OJK Riau</strong> yang menjangkau lebih dari 300 mahasiswa.</p>
         </div>
 
         <div class="about-cards stg">
           <div class="a-card reveal">
             <div class="a-icon">
-              <svg viewBox="0 0 16 16">
-                <rect x="4" y="5" width="2" height="2" fill="#1a1333" />
-                <rect x="2" y="7" width="2" height="2" fill="#1a1333" />
-                <rect x="4" y="9" width="2" height="2" fill="#1a1333" />
-                <rect x="10" y="5" width="2" height="2" fill="#6a3df5" />
-                <rect x="12" y="7" width="2" height="2" fill="#6a3df5" />
-                <rect x="10" y="9" width="2" height="2" fill="#6a3df5" />
-                <rect x="7" y="4" width="2" height="8" fill="#ff4fb2" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
             <h4>Web Development</h4>
-            <p>HTML, CSS, JavaScript &amp; Tailwind CSS untuk antarmuka web responsif.</p>
+            <p>HTML, CSS, JavaScript &amp; Tailwind CSS untuk antarmuka web modern yang responsif.</p>
           </div>
 
           <div class="a-card reveal">
             <div class="a-icon">
-              <svg viewBox="0 0 16 16">
-                <rect x="3" y="4" width="8" height="7" fill="#6a3df5" />
-                <rect x="11" y="5" width="2" height="4" fill="#ff4fb2" />
-                <rect x="2" y="12" width="11" height="2" fill="#1a1333" />
-                <rect x="5" y="1" width="1" height="2" fill="#ff4fb2" />
-                <rect x="8" y="1" width="1" height="2" fill="#ff4fb2" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             </div>
             <h4>Java &amp; OOP</h4>
-            <p>Asisten Praktikum PBO — arsitektur kelas, code review &amp; mentoring.</p>
+            <p>Asisten Praktikum PBO — arsitektur kelas, code review, dan mentoring teknis.</p>
           </div>
 
           <div class="a-card reveal">
             <div class="a-icon">
-              <svg viewBox="0 0 16 16">
-                <rect x="5" y="2" width="6" height="4" fill="#6a3df5" />
-                <rect x="2" y="5" width="6" height="4" fill="#6a3df5" />
-                <rect x="8" y="7" width="6" height="4" fill="#ff4fb2" />
-                <rect x="5" y="10" width="6" height="4" fill="#ff4fb2" />
-                <rect x="6" y="3" width="1" height="1" fill="#f7f4ef" />
-                <rect x="9" y="12" width="1" height="1" fill="#1a1333" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
             </div>
             <h4>Python &amp; Model</h4>
-            <p>Cisco Python Essentials — membangun model, pemrosesan data &amp; algoritma.</p>
+            <p>Cisco Python Essentials — membangun model, pemrosesan data &amp; logika algoritma.</p>
           </div>
 
           <div class="a-card reveal">
             <div class="a-icon">
-              <svg viewBox="0 0 16 16">
-                <rect x="3" y="2" width="10" height="3" fill="#6a3df5" />
-                <rect x="3" y="6" width="10" height="3" fill="#ff4fb2" />
-                <rect x="3" y="10" width="10" height="4" fill="#6a3df5" />
-                <rect x="5" y="3" width="2" height="1" fill="#f7f4ef" />
-                <rect x="5" y="7" width="2" height="1" fill="#1a1333" />
-                <rect x="5" y="11" width="2" height="1" fill="#f7f4ef" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </div>
             <h4>Database &amp; SQL</h4>
             <p>Oracle Academy certified di Database Design (ERD) dan SQL Querying.</p>
@@ -2343,44 +1962,31 @@
 
           <div class="a-card reveal">
             <div class="a-icon">
-              <svg viewBox="0 0 16 16">
-                <rect x="2" y="11" width="3" height="3" fill="#ff4fb2" />
-                <rect x="5" y="8" width="3" height="3" fill="#6a3df5" />
-                <rect x="8" y="5" width="3" height="3" fill="#6a3df5" />
-                <rect x="11" y="2" width="3" height="3" fill="#1a1333" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
             </div>
             <h4>UI/UX Design</h4>
-            <p>Figma-first prototyping dengan fokus pada alur navigasi yang intuitif.</p>
+            <p>Prototyping berbasis Figma dengan fokus pada kenyamanan alur pengguna.</p>
           </div>
 
           <div class="a-card reveal">
             <div class="a-icon">
-              <svg viewBox="0 0 16 16">
-                <rect x="4" y="2" width="8" height="5" fill="#ff4fb2" />
-                <rect x="2" y="3" width="2" height="3" fill="#6a3df5" />
-                <rect x="12" y="3" width="2" height="3" fill="#6a3df5" />
-                <rect x="6" y="7" width="4" height="4" fill="#6a3df5" />
-                <rect x="4" y="11" width="8" height="3" fill="#1a1333" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <h4>Leadership &amp; Public Speaking</h4>
-            <p>Ketua Pelaksana BI–OJK &amp; peraih Certificate of Excellence (100/100).</p>
+            <p>Ketua Pelaksana acara BI–OJK &amp; peraih Certificate of Excellence (100/100).</p>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="sec-divider">
-      <div class="sec-divider-line"></div>
-    </div>
+    <div class="panel-divider"><div class="panel-divider-bar"></div></div>
 
-    <!-- ═══ 02 TOOLKIT INVENTORY ═══ -->
-    <div class="toolkit" id="toolkit">
+    <!-- ═══ 02 TOOLKIT ═══ -->
+    <div class="toolkit-section" id="toolkit">
       <div class="tk-header">
         <div class="sec-head reveal">
-          <span class="s-label pink">02 // Tech Inventory</span>
-          <h2 class="s-title">Teknologi &amp; keahlian inti</h2>
+          <span class="chapter-tag blue">CHAPTER 02 // TOOLKIT</span>
+          <h2 class="s-title">Teknologi dan perangkat kerja</h2>
         </div>
         <div class="tk-filter reveal" id="tkFilter">
           <button class="tk-filter-btn active" data-filter="all">All</button>
@@ -2393,374 +1999,208 @@
 
       <div class="tk-grid stg" id="tkGrid">
         <div class="tk-card reveal" data-cat="frontend">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="2" y="2" width="12" height="12" fill="#6a3df5" />
-              <rect x="4" y="4" width="8" height="2" fill="#f7f4ef" />
-              <rect x="4" y="7" width="8" height="2" fill="#ff4fb2" />
-              <rect x="4" y="10" width="5" height="2" fill="#f7f4ef" />
-            </svg></div>
-          <div class="tk-name">HTML5</div>
-          <div class="tk-cat">Frontend</div>
+          <div class="tk-badge">&lt;/&gt;</div>
+          <div><div class="tk-name">HTML5</div><div class="tk-cat">Frontend</div></div>
         </div>
         <div class="tk-card reveal" data-cat="frontend">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="2" y="2" width="12" height="12" fill="#ff4fb2" />
-              <rect x="5" y="5" width="6" height="6" fill="#f7f4ef" />
-              <rect x="7" y="7" width="2" height="2" fill="#1a1333" />
-            </svg></div>
-          <div class="tk-name">CSS3</div>
-          <div class="tk-cat">Frontend</div>
+          <div class="tk-badge">#{}</div>
+          <div><div class="tk-name">CSS3</div><div class="tk-cat">Frontend</div></div>
         </div>
         <div class="tk-card reveal" data-cat="frontend">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="7" y="1" width="4" height="4" fill="#ff4fb2" />
-              <rect x="5" y="5" width="6" height="3" fill="#6a3df5" />
-              <rect x="7" y="8" width="4" height="4" fill="#ff4fb2" />
-              <rect x="5" y="12" width="4" height="3" fill="#1a1333" />
-            </svg></div>
-          <div class="tk-name">JavaScript</div>
-          <div class="tk-cat">Frontend</div>
+          <div class="tk-badge">JS</div>
+          <div><div class="tk-name">JavaScript</div><div class="tk-cat">Frontend</div></div>
         </div>
         <div class="tk-card reveal" data-cat="frontend">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="1" y="3" width="9" height="9" fill="#6a3df5" />
-              <rect x="3" y="5" width="5" height="5" fill="#f7f4ef" />
-              <rect x="10" y="6" width="5" height="8" fill="#ff4fb2" />
-              <rect x="11" y="8" width="3" height="4" fill="#f7f4ef" />
-            </svg></div>
-          <div class="tk-name">Responsive</div>
-          <div class="tk-cat">Frontend</div>
+          <div class="tk-badge">UI</div>
+          <div><div class="tk-name">Responsive Web</div><div class="tk-cat">Frontend</div></div>
         </div>
         <div class="tk-card reveal" data-cat="frontend">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="2" y="4" width="6" height="3" fill="#6a3df5" />
-              <rect x="6" y="6" width="8" height="3" fill="#ff4fb2" />
-              <rect x="2" y="9" width="8" height="3" fill="#6a3df5" />
-            </svg></div>
-          <div class="tk-name">Tailwind CSS</div>
-          <div class="tk-cat">Frontend</div>
+          <div class="tk-badge">TW</div>
+          <div><div class="tk-name">Tailwind CSS</div><div class="tk-cat">Frontend</div></div>
         </div>
         <div class="tk-card reveal" data-cat="language">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="3" y="5" width="8" height="6" fill="#6a3df5" />
-              <rect x="11" y="6" width="2" height="3" fill="#ff4fb2" />
-              <rect x="2" y="12" width="10" height="2" fill="#1a1333" />
-              <rect x="5" y="2" width="1" height="2" fill="#ff4fb2" />
-              <rect x="8" y="2" width="1" height="2" fill="#ff4fb2" />
-            </svg></div>
-          <div class="tk-name">Java (OOP)</div>
-          <div class="tk-cat">Language</div>
+          <div class="tk-badge">JV</div>
+          <div><div class="tk-name">Java (OOP)</div><div class="tk-cat">Language</div></div>
         </div>
         <div class="tk-card reveal" data-cat="language">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="4" y="2" width="6" height="4" fill="#6a3df5" />
-              <rect x="2" y="5" width="6" height="4" fill="#6a3df5" />
-              <rect x="8" y="7" width="6" height="4" fill="#ff4fb2" />
-              <rect x="6" y="10" width="6" height="4" fill="#ff4fb2" />
-            </svg></div>
-          <div class="tk-name">Python</div>
-          <div class="tk-cat">Language</div>
+          <div class="tk-badge">PY</div>
+          <div><div class="tk-name">Python</div><div class="tk-cat">Language</div></div>
         </div>
         <div class="tk-card reveal" data-cat="language">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="3" y="2" width="10" height="3" fill="#6a3df5" />
-              <rect x="3" y="6" width="10" height="3" fill="#ff4fb2" />
-              <rect x="3" y="10" width="10" height="4" fill="#6a3df5" />
-            </svg></div>
-          <div class="tk-name">Oracle SQL</div>
-          <div class="tk-cat">Database</div>
+          <div class="tk-badge">SQL</div>
+          <div><div class="tk-name">Oracle SQL</div><div class="tk-cat">Database</div></div>
         </div>
         <div class="tk-card reveal" data-cat="language">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="2" y="2" width="5" height="4" fill="#6a3df5" />
-              <rect x="9" y="2" width="5" height="4" fill="#ff4fb2" />
-              <rect x="7" y="4" width="2" height="2" fill="#1a1333" />
-              <rect x="5" y="9" width="6" height="5" fill="#1a1333" />
-              <rect x="7" y="6" width="2" height="3" fill="#ff4fb2" />
-            </svg></div>
-          <div class="tk-name">ERD Modeling</div>
-          <div class="tk-cat">Database</div>
+          <div class="tk-badge">ERD</div>
+          <div><div class="tk-name">Database Design</div><div class="tk-cat">Database</div></div>
         </div>
         <div class="tk-card reveal" data-cat="language">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="2" y="4" width="3" height="3" fill="#ff4fb2" />
-              <rect x="2" y="9" width="3" height="3" fill="#6a3df5" />
-              <rect x="7" y="6" width="3" height="4" fill="#1a1333" />
-              <rect x="12" y="4" width="2" height="8" fill="#6a3df5" />
-            </svg></div>
-          <div class="tk-name">Model Building</div>
-          <div class="tk-cat">Modeling</div>
+          <div class="tk-badge">ML</div>
+          <div><div class="tk-name">Model Building</div><div class="tk-cat">Modeling</div></div>
         </div>
         <div class="tk-card reveal" data-cat="tools">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="3" y="2" width="2" height="12" fill="#1a1333" />
-              <rect x="5" y="7" width="6" height="2" fill="#ff4fb2" />
-              <rect x="11" y="3" width="2" height="5" fill="#6a3df5" />
-              <rect x="10" y="2" width="4" height="3" fill="#ff4fb2" />
-            </svg></div>
-          <div class="tk-name">Git</div>
-          <div class="tk-cat">Tools</div>
+          <div class="tk-badge">GIT</div>
+          <div><div class="tk-name">Git</div><div class="tk-cat">Version Control</div></div>
         </div>
         <div class="tk-card reveal" data-cat="tools">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="3" y="2" width="2" height="2" fill="#1a1333" />
-              <rect x="11" y="2" width="2" height="2" fill="#1a1333" />
-              <rect x="3" y="4" width="10" height="7" fill="#6a3df5" />
-              <rect x="5" y="6" width="2" height="2" fill="#f7f4ef" />
-              <rect x="9" y="6" width="2" height="2" fill="#f7f4ef" />
-              <rect x="5" y="11" width="6" height="3" fill="#1a1333" />
-            </svg></div>
-          <div class="tk-name">GitHub</div>
-          <div class="tk-cat">Tools</div>
+          <div class="tk-badge">GH</div>
+          <div><div class="tk-name">GitHub</div><div class="tk-cat">Collaboration</div></div>
         </div>
         <div class="tk-card reveal" data-cat="tools">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="2" y="2" width="12" height="9" fill="#6a3df5" />
-              <rect x="4" y="4" width="8" height="5" fill="#f7f4ef" />
-              <rect x="6" y="11" width="4" height="2" fill="#1a1333" />
-              <rect x="4" y="13" width="8" height="1" fill="#1a1333" />
-            </svg></div>
-          <div class="tk-name">VS Code</div>
-          <div class="tk-cat">Tools</div>
+          <div class="tk-badge">IDE</div>
+          <div><div class="tk-name">VS Code</div><div class="tk-cat">Editor</div></div>
         </div>
         <div class="tk-card reveal" data-cat="tools">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="2" y="11" width="12" height="3" fill="#6a3df5" />
-              <rect x="4" y="7" width="2" height="4" fill="#ff4fb2" />
-              <rect x="7" y="5" width="2" height="6" fill="#ff4fb2" />
-              <rect x="10" y="3" width="2" height="8" fill="#1a1333" />
-            </svg></div>
-          <div class="tk-name">IT &amp; Network</div>
-          <div class="tk-cat">Infra</div>
+          <div class="tk-badge">NET</div>
+          <div><div class="tk-name">IT &amp; Networking</div><div class="tk-cat">Infrastructure</div></div>
         </div>
         <div class="tk-card reveal" data-cat="design">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="4" y="2" width="4" height="4" fill="#ff4fb2" />
-              <rect x="8" y="2" width="4" height="4" fill="#6a3df5" />
-              <rect x="4" y="6" width="4" height="4" fill="#6a3df5" />
-              <rect x="8" y="6" width="4" height="4" fill="#ff4fb2" />
-              <rect x="4" y="10" width="4" height="4" fill="#1a1333" />
-            </svg></div>
-          <div class="tk-name">Figma</div>
-          <div class="tk-cat">Design</div>
+          <div class="tk-badge">FIG</div>
+          <div><div class="tk-name">Figma</div><div class="tk-cat">Design</div></div>
         </div>
         <div class="tk-card reveal" data-cat="design">
-          <div class="tk-sprite"><svg viewBox="0 0 16 16">
-              <rect x="7" y="1" width="2" height="14" fill="#ff4fb2" />
-              <rect x="1" y="7" width="14" height="2" fill="#ff4fb2" />
-              <rect x="4" y="4" width="8" height="8" fill="#6a3df5" />
-              <rect x="6" y="6" width="4" height="4" fill="#f7f4ef" />
-            </svg></div>
-          <div class="tk-name">UI/UX</div>
-          <div class="tk-cat">Design</div>
+          <div class="tk-badge">UX</div>
+          <div><div class="tk-name">UI/UX Flow</div><div class="tk-cat">Design</div></div>
         </div>
       </div>
     </div>
 
-    <div class="sec-divider">
-      <div class="sec-divider-line"></div>
-    </div>
+    <div class="panel-divider"><div class="panel-divider-bar"></div></div>
 
     <!-- ═══ 03 EXPERIENCE ═══ -->
     <section id="experience">
       <div class="sec-head reveal">
-        <span class="s-label">03 // Quest Log</span>
-        <h2 class="s-title">Pengalaman teknis &amp; kepemimpinan</h2>
+        <span class="chapter-tag red">CHAPTER 03 // CHRONICLES</span>
+        <h2 class="s-title">Pengalaman akademik, teknis, dan organisasi</h2>
       </div>
 
-      <div class="exp-timeline stg">
-        <div class="exp-item reveal">
-          <div class="exp-card">
-            <div class="exp-top">
-              <div class="exp-date">Agustus 2026 — Sekarang</div>
-              <span class="exp-type">Academic · Part-time</span>
-            </div>
-            <div class="exp-role">Object-Oriented Programming (OOP) Laboratory Assistant</div>
-            <div class="exp-org">
-              <svg viewBox="0 0 16 16">
-                <rect x="2" y="4" width="12" height="3" fill="#6a3df5" />
-                <rect x="4" y="7" width="8" height="5" fill="#ff4fb2" />
-                <rect x="7" y="12" width="2" height="2" fill="#1a1333" />
-              </svg>
-              Universitas Riau · Teknik Informatika Kelas A
-            </div>
-            <p class="exp-desc">Membimbing mahasiswa Teknik Informatika Kelas A dalam menguasai konsep Java OOP
-              (<em>inheritance, polymorphism, encapsulation, abstract classes,</em> dan <em>exception handling</em>),
-              serta merancang dan mengevaluasi ujian praktikum <em>hands-on</em> berdurasi 2 jam beserta tugas mingguan.
-            </p>
-            <div class="exp-tags"><span>Java</span><span>OOP</span><span>Code Review</span><span>Technical
-                Mentoring</span></div>
+      <div class="exp-stack stg">
+        <div class="exp-panel reveal">
+          <div class="exp-side">
+            <span class="exp-date">Agustus 2026 — Sekarang</span>
+            <span class="exp-type">Academic · Part-time</span>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">Object-Oriented Programming (OOP) Laboratory Assistant</h3>
+            <div class="exp-org">Universitas Riau · Teknik Informatika Kelas A</div>
+            <p class="exp-desc">Membimbing mahasiswa Teknik Informatika Kelas A dalam menguasai konsep Java OOP (<em>inheritance, polymorphism, encapsulation, abstract classes,</em> dan <em>exception handling</em>), serta merancang dan mengevaluasi ujian praktikum <em>hands-on</em> berdurasi 2 jam beserta tugas mingguan.</p>
+            <div class="exp-tags"><span>Java</span><span>OOP</span><span>Code Review</span><span>Technical Mentoring</span></div>
           </div>
         </div>
 
-        <div class="exp-item reveal">
-          <div class="exp-card">
-            <div class="exp-top">
-              <div class="exp-date">Oktober 2026</div>
-              <span class="exp-type">Leadership</span>
-            </div>
-            <div class="exp-role">Ketua Pelaksana — Seminar Literasi Keuangan BI &amp; OJK</div>
-            <div class="exp-org">
-              <svg viewBox="0 0 16 16">
-                <rect x="3" y="2" width="10" height="6" fill="#ff4fb2" />
-                <rect x="6" y="8" width="4" height="4" fill="#6a3df5" />
-                <rect x="4" y="12" width="8" height="2" fill="#1a1333" />
-              </svg>
-              Generasi Baru Indonesia (GenBI) Riau · KPwBI &amp; OJK Riau
-            </div>
-            <p class="exp-desc">Memimpin perencanaan <em>end-to-end</em>, koordinasi pemangku kepentingan bersama Bank
-              Indonesia &amp; OJK Riau, serta mengarahkan kepanitiaan lintas divisi untuk seminar literasi
-              kebanksentralan &amp; inklusi keuangan yang dihadiri 300+ mahasiswa di Teater Kampar UNRI.</p>
-            <div class="exp-tags"><span>Project Management</span><span>Leadership</span><span>Stakeholder
-                Coordination</span><span>Public Speaking</span></div>
+        <div class="exp-panel reveal">
+          <div class="exp-side">
+            <span class="exp-date">Oktober 2026</span>
+            <span class="exp-type">Leadership</span>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">Ketua Pelaksana — Seminar Literasi Keuangan BI &amp; OJK</h3>
+            <div class="exp-org">Generasi Baru Indonesia (GenBI) Riau · KPwBI &amp; OJK Riau</div>
+            <p class="exp-desc">Memimpin perencanaan <em>end-to-end</em>, koordinasi pemangku kepentingan bersama Bank Indonesia &amp; OJK Riau, serta mengarahkan kepanitiaan lintas divisi untuk seminar literasi kebanksentralan &amp; inklusi keuangan yang dihadiri 300+ mahasiswa di Teater Kampar UNRI.</p>
+            <div class="exp-tags"><span>Project Management</span><span>Leadership</span><span>Stakeholder Coordination</span><span>Public Speaking</span></div>
           </div>
         </div>
 
-        <div class="exp-item reveal">
-          <div class="exp-card">
-            <div class="exp-top">
-              <div class="exp-date">2026 — Sekarang</div>
-              <span class="exp-type">Organization</span>
-            </div>
-            <div class="exp-role">Staff Divisi Pendidikan &amp; Kebudayaan</div>
-            <div class="exp-org">
-              <svg viewBox="0 0 16 16">
-                <rect x="7" y="1" width="2" height="14" fill="#6a3df5" />
-                <rect x="2" y="6" width="12" height="4" fill="#ff4fb2" />
-              </svg>
-              Generasi Baru Indonesia (GenBI) Riau · Beasiswa Bank Indonesia
-            </div>
-            <p class="exp-desc">Menjalankan program literasi edukasi, pemberdayaan generasi muda, dan kampanye
-              kebanksentralan sebagai bagian dari komunitas penerima Beasiswa Bank Indonesia di Universitas Riau.</p>
+        <div class="exp-panel reveal">
+          <div class="exp-side">
+            <span class="exp-date">2026 — Sekarang</span>
+            <span class="exp-type">Organization</span>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">Staff Divisi Pendidikan &amp; Kebudayaan</h3>
+            <div class="exp-org">Generasi Baru Indonesia (GenBI) Riau · Beasiswa Bank Indonesia</div>
+            <p class="exp-desc">Menjalankan program literasi edukasi, pemberdayaan generasi muda, dan kampanye kebanksentralan sebagai bagian dari komunitas penerima Beasiswa Bank Indonesia di Universitas Riau.</p>
             <div class="exp-tags"><span>Event Planning</span><span>Community Outreach</span><span>Teamwork</span></div>
           </div>
         </div>
 
-        <div class="exp-item reveal">
-          <div class="exp-card">
-            <div class="exp-top">
-              <div class="exp-date">2026</div>
-              <span class="exp-type">Web &amp; Editorial</span>
-            </div>
-            <div class="exp-role">Web Creator &amp; Content Writer</div>
-            <div class="exp-org">
-              <svg viewBox="0 0 16 16">
-                <rect x="2" y="11" width="3" height="3" fill="#ff4fb2" />
-                <rect x="5" y="8" width="3" height="3" fill="#6a3df5" />
-                <rect x="8" y="5" width="3" height="3" fill="#6a3df5" />
-                <rect x="11" y="2" width="3" height="3" fill="#1a1333" />
-              </svg>
-              NobleSCENT (noblescent.site)
-            </div>
-            <p class="exp-desc">Membangun dan mengelola situs ulasan parfum NobleSCENT serta menulis review produk
-              mendalam berbasis riset — meliputi profil aroma, ketahanan, dan panduan pemakaian.</p>
-            <div class="exp-tags"><span>Web Publishing</span><span>Product Research</span><span>Editorial Content</span>
-            </div>
+        <div class="exp-panel reveal">
+          <div class="exp-side">
+            <span class="exp-date">2026</span>
+            <span class="exp-type">Web &amp; Editorial</span>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">Web Creator &amp; Content Writer</h3>
+            <div class="exp-org">NobleSCENT (noblescent.site)</div>
+            <p class="exp-desc">Membangun dan mengelola situs ulasan parfum NobleSCENT serta menulis review produk mendalam berbasis riset — meliputi profil aroma, ketahanan, dan panduan pemakaian.</p>
+            <div class="exp-tags"><span>Web Publishing</span><span>Product Research</span><span>Editorial Content</span></div>
           </div>
         </div>
 
-        <div class="exp-item reveal">
-          <div class="exp-card">
-            <div class="exp-top">
-              <div class="exp-date">Januari 2023 — Juni 2023</div>
-              <span class="exp-type">Internship · On-site</span>
-            </div>
-            <div class="exp-role">IT Support &amp; Hardware Technician Intern</div>
-            <div class="exp-org">
-              <svg viewBox="0 0 16 16">
-                <rect x="2" y="4" width="12" height="9" fill="#6a3df5" />
-                <rect x="5" y="2" width="6" height="2" fill="#1a1333" />
-                <rect x="6" y="7" width="4" height="3" fill="#ff4fb2" />
-              </svg>
-              Suntech IT Computer · Pekanbaru
-            </div>
-            <p class="exp-desc">Menangani diagnosa, perbaikan, dan <em>preventive maintenance</em> perangkat keras
-              pelanggan (laptop, PC desktop, printer), instalasi OS &amp; driver, <em>upgrade</em> komponen, serta
-              konsultasi teknis langsung untuk menjaga kepuasan pelanggan.</p>
-            <div class="exp-tags"><span>Hardware Diagnostics</span><span>Technical
-                Support</span><span>Troubleshooting</span><span>Customer Service</span></div>
+        <div class="exp-panel reveal">
+          <div class="exp-side">
+            <span class="exp-date">Januari 2023 — Juni 2023</span>
+            <span class="exp-type">Internship · On-site</span>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">IT Support &amp; Hardware Technician Intern</h3>
+            <div class="exp-org">Suntech IT Computer · Pekanbaru</div>
+            <p class="exp-desc">Menangani diagnosa, perbaikan, dan <em>preventive maintenance</em> perangkat keras pelanggan (laptop, PC desktop, printer), instalasi OS &amp; driver, <em>upgrade</em> komponen, serta konsultasi teknis langsung untuk menjaga kepuasan pelanggan.</p>
+            <div class="exp-tags"><span>Hardware Diagnostics</span><span>Technical Support</span><span>Troubleshooting</span><span>Customer Service</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="sec-divider">
-      <div class="sec-divider-line"></div>
-    </div>
+    <div class="panel-divider"><div class="panel-divider-bar"></div></div>
 
-    <!-- ═══ 04 CREDENTIALS & HONORS ═══ -->
+    <!-- ═══ 04 CREDENTIALS ═══ -->
     <section id="credentials">
       <div class="sec-head reveal">
-        <span class="s-label pink">04 // Achievements &amp; Licenses</span>
-        <h2 class="s-title">Penghargaan &amp; sertifikasi terverifikasi</h2>
+        <span class="chapter-tag">CHAPTER 04 // CREDENTIALS</span>
+        <h2 class="s-title">Penghargaan dan sertifikasi terverifikasi</h2>
       </div>
 
       <div class="honors-grid stg">
         <div class="honor-card reveal">
-          <div class="px-bar">
-            <span>AWARD_01 // SCHOLARSHIP</span>
-            <div class="px-dots"><span class="d-pink"></span><span></span></div>
-          </div>
+          <div class="honor-bar">Scholarship Award · 2026</div>
           <div class="honor-body">
-            <div class="honor-title">Bank Indonesia Scholarship Awardee (GenBI)</div>
-            <div class="honor-org">Bank Indonesia · Universitas Riau · 2026</div>
-            <p class="honor-desc">Terpilih sebagai penerima Beasiswa Bank Indonesia (Bantuan Pendidikan Kebanksentralan)
-              berdasarkan prestasi akademik, potensi kepemimpinan, dan kontribusi aktif di masyarakat.</p>
+            <h3 class="honor-title">Bank Indonesia Scholarship Awardee (GenBI)</h3>
+            <div class="honor-org">Bank Indonesia · Universitas Riau</div>
+            <p class="honor-desc">Terpilih sebagai penerima Beasiswa Bank Indonesia (Bantuan Pendidikan Kebanksentralan) berdasarkan prestasi akademik, potensi kepemimpinan, dan kontribusi aktif di masyarakat.</p>
           </div>
         </div>
 
         <div class="honor-card reveal">
-          <div class="px-bar pink">
-            <span>AWARD_02 // EXCELLENCE 100/100</span>
-            <div class="px-dots"><span class="d-purple"></span><span></span></div>
-          </div>
+          <div class="honor-bar">Certificate of Excellence · Score 100.0 / 100</div>
           <div class="honor-body">
-            <div class="honor-title">Certificate of Excellence — Score 100.0 / 100</div>
-            <div class="honor-org">Capacity Building GenBI Riau × Belajarlagi · Agu 2026</div>
-            <p class="honor-desc">Meraih predikat terbaik dan nilai sempurna dalam pelatihan intensif <em>Public
-                Speaking, Creative Research,</em> dan <em>Digital Content Production</em> di KPwBI Provinsi Riau.</p>
+            <h3 class="honor-title">Capacity Building GenBI Riau × Belajarlagi</h3>
+            <div class="honor-org">KPwBI Provinsi Riau · Agustus 2026</div>
+            <p class="honor-desc">Meraih predikat terbaik dan nilai sempurna dalam pelatihan intensif <em>Public Speaking, Creative Research,</em> dan <em>Digital Content Production</em>.</p>
           </div>
         </div>
       </div>
 
       <div class="cert-ledger reveal">
-        <div class="px-bar cream">
-          <span>CERTIFICATES.LOG</span>
-          <span>VERIFIED</span>
+        <div class="cert-head">
+          <span>Licenses &amp; Technical Certifications</span>
+          <span>Verified</span>
         </div>
 
         <div class="cert-row">
           <div class="cert-date">Jun 2026</div>
-          <div>
-            <div class="cert-name">Database Programming with SQL</div>
-          </div>
+          <div><div class="cert-name">Database Programming with SQL</div></div>
           <div class="cert-issuer">Oracle Academy</div>
           <div class="cert-tags"><span>SQL</span><span>Oracle DB</span><span>Querying</span></div>
         </div>
 
         <div class="cert-row">
           <div class="cert-date">Mar 2026</div>
-          <div>
-            <div class="cert-name">Python Essentials 1</div>
-          </div>
+          <div><div class="cert-name">Python Essentials 1</div></div>
           <div class="cert-issuer">Cisco Networking Academy</div>
           <div class="cert-tags"><span>Python</span><span>Algorithmic</span></div>
         </div>
 
         <div class="cert-row">
           <div class="cert-date">Des 2025</div>
-          <div>
-            <div class="cert-name">Database Design</div>
-          </div>
+          <div><div class="cert-name">Database Design</div></div>
           <div class="cert-issuer">Oracle Academy</div>
           <div class="cert-tags"><span>ERD Modeling</span><span>Relational DB</span></div>
         </div>
 
         <div class="cert-row">
           <div class="cert-date">Apr 2024</div>
-          <div>
-            <div class="cert-name">Sertifikasi Kompetensi — Computer Networking</div>
-          </div>
+          <div><div class="cert-name">Sertifikasi Kompetensi — Computer Networking</div></div>
           <div class="cert-issuer">BNSP</div>
           <div class="cert-tags"><span>Networking</span><span>Infrastructure</span></div>
         </div>
@@ -2777,22 +2217,20 @@
       </div>
     </section>
 
-    <div class="sec-divider">
-      <div class="sec-divider-line"></div>
-    </div>
+    <div class="panel-divider"><div class="panel-divider-bar"></div></div>
 
     <!-- ═══ 05 PROJECTS ═══ -->
     <section id="projects">
       <div class="sec-head reveal">
-        <span class="s-label">05 // Selected Works</span>
-        <h2 class="s-title">Karya &amp; eksplorasi pilihan</h2>
+        <span class="chapter-tag blue">CHAPTER 05 // SELECTED WORKS</span>
+        <h2 class="s-title">Karya dan eksplorasi pilihan</h2>
       </div>
 
       <div class="proj-grid stg">
-        <div class="proj-card reveal">
-          <div class="px-bar">
-            <span>YORUPLAY_PROTO.FIG</span>
-            <div class="px-dots"><span class="d-pink"></span><span></span></div>
+        <article class="proj-card reveal">
+          <div class="proj-bar">
+            <span>ISSUE #01 · FIGMA PROTOTYPE</span>
+            <span>UI/UX</span>
           </div>
           <div class="proj-thumb">
             <img src="project2.jpg" alt="Yoruplay Prototype Aplikasi Streaming Film" loading="lazy">
@@ -2800,28 +2238,19 @@
           <div class="proj-body">
             <span class="proj-tag">UI/UX DESIGN</span>
             <h3 class="proj-name">Yoruplay — Prototype Aplikasi Streaming</h3>
-            <p class="proj-desc">Desain prototype interaktif aplikasi mobile streaming film menggunakan Figma — mencakup
-              alur autentikasi, halaman kategori, profil pemeran, hingga antarmuka pemutar video.</p>
-            <div class="proj-techs"><span>Figma</span><span>Prototype</span><span>Mobile UI</span><span>UX Flow</span>
-            </div>
-            <a href="https://www.figma.com/proto/eT5I6PVOC0PD2cj9UPNGI0/Projek-PT?node-id=2-3&t=8cQa6UDh73rXgyc4-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A3&show-proto-sidebar=1"
-              target="_blank" rel="noopener" class="proj-link">
-              LIHAT PROTOTYPE
-              <svg viewBox="0 0 16 16">
-                <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-                <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-                <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-                <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-                <rect x="3" y="9" width="3" height="2" fill="currentColor" />
-              </svg>
+            <p class="proj-desc">Desain prototype interaktif aplikasi mobile streaming film menggunakan Figma — mencakup alur autentikasi, halaman kategori, profil pemeran, hingga antarmuka pemutar video.</p>
+            <div class="proj-techs"><span>Figma</span><span>Prototype</span><span>Mobile UI</span><span>UX Flow</span></div>
+            <a href="https://www.figma.com/proto/eT5I6PVOC0PD2cj9UPNGI0/Projek-PT?node-id=2-3&t=8cQa6UDh73rXgyc4-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A3&show-proto-sidebar=1" target="_blank" rel="noopener" class="proj-link">
+              Lihat Prototype
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
-        </div>
+        </article>
 
-        <div class="proj-card reveal">
-          <div class="px-bar pink">
-            <span>NOBLESCENT.SITE</span>
-            <div class="px-dots"><span class="d-purple"></span><span></span></div>
+        <article class="proj-card reveal">
+          <div class="proj-bar">
+            <span>ISSUE #02 · WEB PLATFORM</span>
+            <span>NOBLESCENT</span>
           </div>
           <div class="proj-thumb">
             <img src="noblescent-parfum.jpg" alt="Preview foto ulasan parfum di website NobleSCENT" loading="lazy">
@@ -2829,142 +2258,89 @@
           <div class="proj-body">
             <span class="proj-tag">WEB &amp; PRODUCT REVIEW</span>
             <h3 class="proj-name">NobleSCENT — Web Review Produk Parfum</h3>
-            <p class="proj-desc">Website yang saya bangun berisi ulasan mendalam berbagai produk parfum — membahas
-              karakter aroma (<em>fresh, wood, sweet, oud</em>), ketahanan (<em>longevity</em>), panduan pemakaian,
-              hingga rekomendasi <em>value for money</em>.</p>
-            <div class="proj-techs"><span>Web Platform</span><span>Product Review</span><span>Fragrance
-                Guide</span><span>Editorial</span></div>
+            <p class="proj-desc">Website yang saya bangun berisi ulasan mendalam berbagai produk parfum — membahas karakter aroma (<em>fresh, wood, sweet, oud</em>), ketahanan (<em>longevity</em>), panduan pemakaian, hingga rekomendasi <em>value for money</em>.</p>
+            <div class="proj-techs"><span>Web Platform</span><span>Product Review</span><span>Fragrance Guide</span><span>Editorial</span></div>
             <a href="https://www.noblescent.site/" target="_blank" rel="noopener" class="proj-link">
-              KUNJUNGI WEBSITE
-              <svg viewBox="0 0 16 16">
-                <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-                <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-                <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-                <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-                <rect x="3" y="9" width="3" height="2" fill="currentColor" />
-              </svg>
+              Kunjungi Website
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
-        </div>
+        </article>
 
-        <a href="https://github.com/fikryefendi?tab=repositories" target="_blank" rel="noopener"
-          class="proj-archive reveal">
+        <a href="https://github.com/fikryefendi?tab=repositories" target="_blank" rel="noopener" class="proj-archive reveal">
           <div class="proj-archive-info">
             <div class="proj-archive-ico">
-              <svg viewBox="0 0 16 16">
-                <rect x="3" y="2" width="2" height="2" fill="#f7f4ef" />
-                <rect x="11" y="2" width="2" height="2" fill="#f7f4ef" />
-                <rect x="3" y="4" width="10" height="7" fill="#f7f4ef" />
-                <rect x="5" y="6" width="2" height="2" fill="#1a1333" />
-                <rect x="9" y="6" width="2" height="2" fill="#1a1333" />
-                <rect x="5" y="11" width="6" height="3" fill="#ff4fb2" />
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             </div>
             <div>
               <h4>Eksplorasi Lainnya di GitHub</h4>
-              <p>Kumpulan repositori Java OOP, pemodelan Python, eksperimen web, dan projek perkuliahan Teknik
-                Informatika.</p>
+              <p>Kumpulan repositori Java OOP, pemodelan Python, eksperimen web, dan projek perkuliahan Teknik Informatika.</p>
             </div>
           </div>
           <span class="proj-link">
-            BUKA GITHUB
-            <svg viewBox="0 0 16 16">
-              <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-              <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-              <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-              <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-            </svg>
+            Buka GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
           </span>
         </a>
       </div>
     </section>
 
-    <div class="sec-divider">
-      <div class="sec-divider-line"></div>
-    </div>
+    <div class="panel-divider"><div class="panel-divider-bar"></div></div>
 
     <!-- ═══ 06 CONTACT ═══ -->
     <section id="contact">
       <div class="sec-head reveal">
-        <span class="s-label pink">06 // Connect</span>
+        <span class="chapter-tag red">CHAPTER 06 // CONNECT</span>
         <h2 class="s-title">Mari terhubung</h2>
       </div>
 
       <div class="contact-layout">
         <div class="reveal">
-          <h3 class="c-heading">Punya ide?<br>Ayo ngobrol<span>.</span></h3>
-          <p class="c-sub">Terbuka untuk kesempatan magang, kolaborasi projek web &amp; teknologi, diskusi teknis, atau
-            sekadar terhubung. Hubungi lewat channel mana pun di bawah.</p>
+          <h3 class="c-heading">Punya ide atau peluang?<br>Mari berdiskusi<span>!</span></h3>
+          <p class="c-sub">Terbuka untuk kesempatan magang, kolaborasi projek web maupun teknologi, serta diskusi seputar pengembangan perangkat lunak.</p>
 
           <div class="c-links">
             <a href="mailto:fikry.efendi2336@gmail.com" class="c-link">
-              <span class="c-platform">EMAIL</span>
+              <span class="c-platform">Email</span>
               <span class="c-val">fikry.efendi2336@gmail.com</span>
-              <span class="c-arrow"><svg viewBox="0 0 16 16">
-                  <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-                  <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-                  <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-                  <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-                </svg></span>
+              <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
             </a>
-            <a href="https://www.linkedin.com/in/muhammad-fikry-efendi-635a52353/" target="_blank" rel="noopener"
-              class="c-link">
-              <span class="c-platform">LINKEDIN</span>
+            <a href="https://www.linkedin.com/in/muhammad-fikry-efendi-635a52353/" target="_blank" rel="noopener" class="c-link">
+              <span class="c-platform">LinkedIn</span>
               <span class="c-val">Muhammad Fikry Efendi</span>
-              <span class="c-arrow"><svg viewBox="0 0 16 16">
-                  <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-                  <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-                  <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-                  <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-                </svg></span>
+              <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
             </a>
             <a href="https://github.com/fikryefendi" target="_blank" rel="noopener" class="c-link">
-              <span class="c-platform">GITHUB</span>
+              <span class="c-platform">GitHub</span>
               <span class="c-val">fikryefendi</span>
-              <span class="c-arrow"><svg viewBox="0 0 16 16">
-                  <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-                  <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-                  <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-                  <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-                </svg></span>
-            </a>
-            <a href="https://wa.me/6285668703124" target="_blank" rel="noopener" class="c-link">
-              <span class="c-platform">WA</span>
-              <span class="c-val">+62 856-6870-3124</span>
-              <span class="c-arrow"><svg viewBox="0 0 16 16">
-                  <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-                  <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-                  <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-                  <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-                </svg></span>
+              <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
             </a>
             <a href="https://www.instagram.com/fikry.ef/" target="_blank" rel="noopener" class="c-link">
-              <span class="c-platform">IG</span>
+              <span class="c-platform">Instagram</span>
               <span class="c-val">@fikry.ef</span>
-              <span class="c-arrow"><svg viewBox="0 0 16 16">
-                  <rect x="5" y="2" width="9" height="2" fill="currentColor" />
-                  <rect x="12" y="4" width="2" height="7" fill="currentColor" />
-                  <rect x="9" y="5" width="3" height="2" fill="currentColor" />
-                  <rect x="6" y="7" width="3" height="2" fill="currentColor" />
-                </svg></span>
+              <span class="c-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></span>
             </a>
           </div>
         </div>
 
-        <div class="px-win reveal">
-          <div class="px-bar">
-            <span>SEND_MESSAGE.EXE</span>
-            <div class="px-dots"><span class="d-pink"></span><span></span></div>
-          </div>
+        <div class="comic-panel c-form-card reveal">
+          <div class="c-form-bar">Kirim Pesan Langsung</div>
           <div class="c-form-body">
             <form id="cf">
-              <div class="fg"><label>NAMA</label><input type="text" name="name" placeholder="Nama kamu" required
-                  autocomplete="name"></div>
-              <div class="fg"><label>EMAIL</label><input type="email" name="email" placeholder="email@contoh.com"
-                  required autocomplete="email"></div>
-              <div class="fg"><label>PESAN</label><textarea name="message" placeholder="Tulis sesuatu..."
-                  required></textarea></div>
-              <button type="submit" class="btn-px btn-px-purple c-submit">▶ KIRIM PESAN</button>
+              <div class="fg">
+                <label for="fName">Nama</label>
+                <input id="fName" type="text" name="name" placeholder="Nama lengkap" required autocomplete="name">
+              </div>
+              <div class="fg">
+                <label for="fEmail">Email</label>
+                <input id="fEmail" type="email" name="email" placeholder="email@contoh.com" required autocomplete="email">
+              </div>
+              <div class="fg">
+                <label for="fMsg">Pesan</label>
+                <textarea id="fMsg" name="message" placeholder="Tulis pesan atau detail kolaborasi..." required></textarea>
+              </div>
+              <button type="submit" class="btn-comic btn-red c-submit">Kirim Pesan</button>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -2975,14 +2351,13 @@
 
   <footer>
     <div class="f-inner">
-      <p>&copy; 2026 Muhammad Fikry Efendi <span>♥</span> Pixel Mode</p>
+      <p>&copy; 2026 Muhammad Fikry Efendi</p>
       <div class="f-links">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#credentials">Credentials</a>
         <a href="#projects">Projects</a>
-        <a href="https://www.linkedin.com/in/muhammad-fikry-efendi-635a52353/" target="_blank"
-          rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/muhammad-fikry-efendi-635a52353/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/fikryefendi" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -2994,34 +2369,14 @@
     const nav = document.getElementById('nav');
     const sections = document.querySelectorAll('section[id], div[id="toolkit"]');
     const navLinksA = document.querySelectorAll('.n-links a[href^="#"]');
-
-    // ── Multi-layer Parallax Engine ──
-    const parallaxLayers = document.querySelectorAll('[data-parallax]');
-    const heroStage = document.getElementById('hero');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let lastNx = 0;
     let ticking = false;
-
-    function renderParallax(y) {
-      if (prefersReduced || !heroStage) return;
-      const heroLimit = heroStage.offsetHeight + 120;
-      if (y <= heroLimit) {
-        parallaxLayers.forEach(layer => {
-          const speed = parseFloat(layer.dataset.parallax);
-          const xShift = isDesktopPointer ? (-lastNx * (1 - speed) * 20) : 0;
-          layer.style.transform = `translate3d(${xShift}px, ${y * speed}px, 0)`;
-        });
-      }
-    }
 
     function updateOnScroll() {
       const y = window.scrollY;
       const h = document.documentElement.scrollHeight - window.innerHeight;
       prog.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
-      nav.classList.toggle('scrolled', y > 30);
+      nav.classList.toggle('scrolled', y > 24);
 
-      // Active nav highlight
       let current = '';
       sections.forEach(s => {
         if (y >= s.offsetTop - 180) current = s.id;
@@ -3029,8 +2384,6 @@
       navLinksA.forEach(a => {
         a.classList.toggle('active', a.getAttribute('href') === '#' + current);
       });
-
-      renderParallax(y);
       ticking = false;
     }
 
@@ -3042,18 +2395,6 @@
     }, { passive: true });
     updateOnScroll();
 
-    // Subtle desktop horizontal parallax tilt on Hero stage
-    if (!prefersReduced && isDesktopPointer && heroStage) {
-      heroStage.addEventListener('mousemove', (e) => {
-        lastNx = (e.clientX / window.innerWidth - 0.5) * 2;
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            renderParallax(window.scrollY);
-          });
-        }
-      }, { passive: true });
-    }
-
     // ── Mobile Nav Drawer ──
     const tg = document.getElementById('navToggle');
     const lk = document.getElementById('navLinks');
@@ -3064,17 +2405,19 @@
       tg.setAttribute('aria-expanded', isOpen);
       document.body.classList.toggle('nav-locked', isOpen);
     }
+
     function closeNav() {
       lk.classList.remove('open');
       tg.classList.remove('active');
       tg.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('nav-locked');
     }
+
     tg.addEventListener('click', toggleNav);
     lk.addEventListener('click', (e) => { if (e.target === lk) closeNav(); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
 
-    // ── Scroll Reveal ──
+    // ── Reveal on Scroll ──
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -3082,23 +2425,25 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    // ── Time-based Counter Animation ──
+    // ── Time-based Metric Counter ──
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const countObs = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const el = entry.target;
+          if (prefersReduced) { countObs.unobserve(el); return; }
           const target = parseInt(el.dataset.count, 10);
           const suffix = el.dataset.suffix || '';
-          const duration = 650;
+          const duration = 600;
           const start = performance.now();
           const step = (now) => {
             const t = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - t, 3);
             const val = Math.max(1, Math.round(eased * target));
-            el.textContent = val + suffix;
+            el.innerHTML = val + '<span>' + suffix + '</span>';
             if (t < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
@@ -3119,7 +2464,7 @@
         tkCards.forEach(card => {
           if (f === 'all' || card.dataset.cat === f) {
             card.style.display = '';
-            card.style.animation = 'pxPop .25s steps(4) forwards';
+            card.style.animation = 'comicPop .22s ease forwards';
           } else {
             card.style.display = 'none';
           }
@@ -3128,17 +2473,18 @@
     });
 
     // ── Contact Form ──
+    const feedback = document.getElementById('formFeedback');
     document.getElementById('cf').addEventListener('submit', function (e) {
       e.preventDefault();
-      const n = this.elements.name.value;
-      alert('Terima kasih, ' + n + '! Pesan sudah terkirim.');
+      const name = this.elements.name.value.trim();
+      feedback.textContent = 'Terima kasih, ' + name + '! Pesan Anda sudah dicatat.';
+      feedback.classList.add('show');
       this.reset();
     });
 
     const styleSheet = document.createElement('style');
-    styleSheet.textContent = '@keyframes pxPop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}';
+    styleSheet.textContent = '@keyframes comicPop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}';
     document.head.appendChild(styleSheet);
   </script>
 </body>
-
 </html>
